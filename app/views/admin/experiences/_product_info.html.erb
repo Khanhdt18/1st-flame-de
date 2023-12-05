@@ -1,0 +1,81 @@
+<!-- Product info -->
+<div class="mx-auto max-w-2xl px-4 pt-10 pb-16 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pt-16 lg:pb-24">
+  <div class="lg:col-span-2 lg:grid  lg:grid-cols-6">
+    <h1 class="text-2xl lg:col-span-5 font-bold tracking-tight text-gray-900 sm:text-2xl"><%= @experience.categories.first.category_1 %> service served by <%= @experience.user.profile.full_name %></h1>
+    <%= link_to '#provider' do %>
+      <%= image_tag @experience.user.profile.picture.present? ? @experience.user.profile.picture : default_profile_picture , class: "h-14 w-14 rounded-full", alt:  @experience.user.full_name %>
+    <% end %>
+  </div>
+
+  <!-- Reservation Componet -->
+  <div 
+    class="lg:row-span-3 rounded-lg border border-gray-200 bg-white shadow-sm" 
+    data-controller="reservation-component"
+    data-disable-dates="<%= @experience.disable_dates %>"
+    data-default-delivery-date="<%= Date.today.to_formatted_s(:us_short_date) %>"
+    data-service-fee = "<%= @experience.service_fee %>"
+    data-delivery-fee = "<%= @experience.delivery_fee %>"
+    data-price = "<%= @experience.price %>"
+    data-category-1 = "<%= @experience.categories.first.category_1 %>"
+    data-category-2 = "<%= @experience.categories.first.category_2 %>"
+    data-category-3 = "<%= @experience.categories.first.category_3 %>" 
+  >
+    
+    <ul role="list" class="divide-y divide-gray-200">
+      <li class=" py-6 px-4 sm:px-6">
+        <h2 class="text-2xl font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.price) %> per service unit</h2>
+        <dl class="space-y-6 mt-6">
+          <div class="flex items-center justify-between">
+            <dt class="text-sm">Item price</dt>
+            <dd class="text-sm font-medium text-gray-900" , data-reservation-component-target="price"><%= humanized_money_with_symbol(@experience.price) %> </dd>
+          </div>
+        </dl>
+      </li>
+    </ul>
+
+
+
+    <dl class="space-y-6 border-t border-gray-200 py-6 px-4 sm:px-6">
+ 
+      <div class="flex items-center justify-between">
+        <dt class="text-sm">Service fee</dt>
+        <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.service_fee) %></dd>
+      </div>
+      <div class="flex items-center justify-between">
+        <dt class="text-sm">Delivery fee</dt>
+        <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.delivery_fee) %></dd>
+      </div>
+      <div class="lg:grid lg:grid-cols-2 justify-items-center">
+        <div class="pt-6 mt-10 justify-items-center lg:col-span-1">
+          <%= link_to new_admin_experience_path(@experience.id), class: "w-full rounded-md border border-transparent bg-orange-600 py-3.5 px-4 text-base font-medium text-white shadow-sm hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-orange-50" do %>
+            <span class="truncate">Approve</span>
+          <% end %>
+        </div> 
+        <div class="pt-6 mt-6 justify-items-center lg:col-span-1">
+          <%= form_with model: @experience, method:"PUT", url: admin_experience_path(@experience.id) do %>
+            <button class="w-full rounded-md border border-transparent bg-gray-800 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 focus:ring-offset-gray-50">
+              <span class="truncate">Decline</span>
+            </button>
+          <% end %>
+        </div>
+      </div>
+    </dl>
+  </div>
+
+  <div class="py-10 lg:col-span-2 lg:col-start-1 lg:pt-6 lg:pb-16 lg:pr-8">
+    <!-- Description and details -->
+    <div>
+      <h3 class="sr-only">Description</h3>
+
+      <div class="space-y-6">
+        <p class="text-base text-gray-900"><%= truncate @experience.description, length: 500 %></p>
+        
+        <% if @experience.description.length > 500 %>
+          <%= link_to "Show more >", "", class: "text-lg font-medium underline", data: { action: "experience#readDescription" } %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= render "shared/modal", modal_trigger_id: "experience-description-trigger", modal_content: "experiences/experience_description", content_params: { experience: @experience } %>

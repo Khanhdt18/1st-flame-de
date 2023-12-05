@@ -1,0 +1,183 @@
+<div class="h-full bg-white">
+  <main class="mx-auto -mt-4 max-w-7xl pb-10 lg:py-12 lg:px-8">
+    <%= link_to url_for(:back) do %>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+        <path fill-rule="evenodd" d="M7.72 12.53a.75.75 0 010-1.06l7.5-7.5a.75.75 0 111.06 1.06L9.31 12l6.97 6.97a.75.75 0 11-1.06 1.06l-7.5-7.5z" clip-rule="evenodd" />
+      </svg>
+    <% end %>
+
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-5">
+      <div class="mt-8 space-y-6 sm:px-6 lg:col-span-7 lg:px-0">
+        <div class="flex lg:col-span-8 flex-wrap items-center justify-between sm:flex-nowrap">
+          <div>
+            <div class="lg:col-span-6 lg:px-0"> 
+              <h2 class="text-xl font-medium leading-6 text-gray-900">Contact <%= @experience.user.full_name %></h2>
+              <p class="mt-2 text-sm text-gray-500">Typically responds within 6 hours.</p>
+            </div>
+ 
+          </div>
+          <div class="lg:col-span-2 items-right lg:px-0">
+            <%= image_tag @experience.user.profile.picture.present? ? @experience.user.profile.picture : default_profile_picture , class: "h-14 w-14 right rounded-full", alt:  @experience.user.full_name %> 
+          </div> 
+        </div>
+        <div class="mt-8 flex lg:col-span-8 flex-wrap items-center justify-between sm:flex-nowrap">
+          <div class="lg:col-span-6 lg:px-0"> 
+            <h3 class="mt-8 text-xl font-medium leading-6 text-gray-900">People often ask about</h3>
+            <h3 class="mt-6 text-base font-medium leading-6 text-gray-900">Delivery policy</h3>
+            <ul class="ml-6 list-disc mt-4 text-sm leading-8 text-gray-600">
+              <li>To be filled. </li>
+            </ul>
+            <h3 class="mt-6 text-base font-medium leading-6 text-gray-900">Price and Cancellation policy</h3>
+            <ul class="ml-6 list-disc mt-4 text-sm leading-8 text-gray-600">
+              <li>To be filled. </li>
+            </ul>
+            <h3 class="mt-6 text-base font-medium leading-6 text-gray-900">Special details and conditions</h3>
+            <ul class="ml-6 list-disc mt-4 text-sm leading-8 text-gray-600">
+              <li>To be filled. </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-10 lg:col-span-8 justify-between">
+          <div> 
+            <h3 class="text-xl mt-10 font-medium leading-6 text-gray-900">Still have questions? Message the Service Provider</h3>
+
+            <div class="mt-4 ">
+              <%= form_with model: @conversation, url: inbox_conversation_index_path(@experience), local: true do |f| %>
+                <%= fields_for :message do |f| %> 
+                  <div class="col-span-8 sm:col-span-8 lg:col-span-8"> 
+                    <div class="col-span-8">
+                      <%= f.text_area :content, class: "mt-1 text-start block w-full rounded-md border border-gray-300 py-10 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                    </div>
+                  </div>
+                <% end %> 
+                <div class="flex items-center mt-6 ">
+                  <button type="submit" class="items-center rounded-md border border-gray-900 bg-white-600 px-4 py-2 text-base font-medium text-gray-900 shadow-sm hover:bg-white-700 focus:outline-none focus:ring-2 focus:ring-white-500 focus:ring-offset-2">Send message</button>
+                </div>
+              <% end %> 
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 ml-20 space-y-6 sm:px-6 lg:col-span-5 lg:px-0">
+        <!-- Reservation Componet -->
+        <div 
+          class="lg:row-span-3 rounded-lg border border-gray-200 bg-white shadow-sm" 
+          data-controller="reservation-component"
+          data-disable-dates="<%= @experience.disable_dates %>"
+          data-default-delivery-date="<%= Date.today.to_formatted_s(:us_short_date) %>"
+          data-service-fee = "<%= @experience.service_fee %>"
+          data-delivery-fee = "<%= @experience.delivery_fee %>"
+          data-price = "<%= @experience.price %>"
+          data-category-1 = "<%= @experience.categories.first.category_1 %>"
+          data-category-2 = "<%= @experience.categories.first.category_2 %>"
+          data-category-3 = "<%= @experience.categories.first.category_3 %>" 
+        >
+          
+          <ul role="list" class="divide-y divide-gray-200">
+            <li class=" py-6 px-4 sm:px-6">
+              <h3 class="text-2xl -mt-1 font-medium text-gray-900">Details</h3>
+              <div class="mt-3 lg:grid lg:grid-cols-3 lg:gap-x-5">
+                <div class="lg:col-span-2">
+                  <h3 class="text-lg text-gray-900"><%= humanized_money_with_symbol(@experience.price) %> per service unit</h3>
+                  <div class="min-w-0 mt-2 flex-1">
+                    <p class="text-sm text-gray-900 truncate"><%= @experience.name %></p>
+                  </div>
+                  <div class="mt-2 text-sm">
+                    <span>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 inline-block relative" style="bottom: 2px">
+                        <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" />
+                      </svg>
+                      <%= @experience.average_rating.round(2) %> · <%= @experience.reviews_count %> reviews
+                    </span> 
+                  </div>
+                </div>
+                <div class="lg:col-span-1 flex flex-shrink-0">
+                  <%= image_tag @experience.default_image, class: "h-full w-full rounded-lg" %>
+                </div>
+              </div>  
+              <div class="isolate -space-y-px rounded-md shadow-sm mt-6">
+                <div class="relative rounded-md rounded-b-none border border-gray-300 px-3 py-2 focus-within:z-10 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
+                  <label for="name" class="block text-xs font-medium text-gray-900 uppercase">Delivery date</label>
+                  <input 
+                    type="text" 
+                    name="name" 
+                    id="name" 
+                    class="block w-full border-0 p-0 text-gray-900 placeholder-gray-500 focus:ring-0 sm:text-sm" 
+                    placeholder="<%= Date.today.to_formatted_s(:us_short_date) %>"
+                    data-reservation-component-target="delivery_date"
+                  >
+                </div>
+                <div class="relative rounded-md rounded-t-none border border-gray-300 px-3 py-2 focus-within:z-10 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
+                  <label for="job-title" class="block text-xs font-medium text-gray-900 uppercase">Delivery time</label>
+                  <input 
+                    type="text" 
+                    name="job-title" 
+                    id="job-title" 
+                    class="block w-full border-0 p-0 text-gray-900 placeholder-gray-500 focus:ring-0 sm:text-sm" 
+                    placeholder="17:00"
+                    data-reservation-component-target="delivery_time"
+                  >
+                </div>
+              </div>
+      
+              <dl class="space-y-6 mt-6">
+                <div class="flex items-center justify-between">
+                  <dt class="text-sm">Item price</dt>
+                  <dd class="text-sm font-medium text-gray-900" , data-reservation-component-target="price"><%= humanized_money_with_symbol(@experience.price) %> </dd>
+                </div>
+                <div class="flex items-center justify-between <%= 'hidden' if (@experience.categories.first.category_1 != "Food")&&(@experience.categories.first.category_1 != "Drinks")&&(@experience.categories.first.category_2 != "Food")&&(@experience.categories.first.category_2 != "Drinks")&&(@experience.categories.first.category_3 != "Food")&&(@experience.categories.first.category_3 != "Drinks") %>">
+                  <dt class="text-sm">Quantity</dt>
+                  <select id="quantity" 
+                    data-action="change->reservation-component#updateSubtotal"
+                    data-action="change->reservation-component#updateTotal"  
+                    data-reservation-component-target="quantity" 
+                    name="quantity" 
+                    class="rounded-md border border-gray-300 text-left text-base font-medium text-gray-700 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm"
+                  >
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                  </select>
+                </div>
+              </dl>
+            </li>
+          </ul>
+      
+          <dl class="space-y-6 border-t border-gray-200 py-6 px-4 sm:px-6">
+            <div class="flex items-center justify-between">
+              <dt class="text-base font-medium">Subtotal :</dt>
+              <dd class="text-base font-medium text-gray-900">€<span data-reservation-component-target="subtotal">0.00</span></dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-sm">Service fee</dt>
+              <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.service_fee) %></dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-sm">Delivery fee</dt>
+              <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.delivery_fee) %></dd>
+            </div>
+            <div class="flex items-center justify-between border-t border-gray-200 pt-6">
+              <dt class="text-base font-medium">Total :</dt>
+              <dd class="text-base font-medium text-gray-900">€<span data-reservation-component-target="total">0.00</span></dd>
+            </div>
+            <div class="pt-2">
+              <button 
+                data-submit-url="<%= new_experience_reservation_path(@experience) %>" 
+                data-action="reservation-component#submitReservationComponent"
+                type="submit" 
+                class="w-full rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Confirm order
+              </button>
+            </div>
+          </dl>
+        </div>  
+      </div>
+    </div>
+  </main>
+</div>

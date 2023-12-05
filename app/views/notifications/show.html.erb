@@ -1,0 +1,38 @@
+<div class="bg-white h-screen">
+  <main class="h-screen max-w-8xl pb-10 lg:py-12 lg:px-8">
+    <div class="h-screen lg:grid lg:grid-cols-12 lg:gap-x-5">
+      <div class=" relative h-screen space-y-6 sm:px-6 lg:col-span-2 lg:px-0">
+      </div>
+      <div class=" relative h-screen space-y-6 sm:px-6 lg:col-span-8 lg:px-0">
+        <div class="ml-10 flex space-x-4 text-sm lg:grid lg:grid-cols-12">
+          <div class="lg:col-span-2">
+          </div>
+          <h2 class="lg:col-span-9 text-xl mb-6 text-left tracking-tight text-gray-900 sm:text-4xl">Notifications</h2>
+        </div> 
+        <div class="ml-10"> 
+          <% @notifications.each do |f| %>
+            <%= form_with model: @notification, method: "PUT", url: notification_path(f.id), target: :_blank do%>
+              <button type="submit" class="mt-6 flex space-x-4 lg:grid lg:grid-cols-12">
+                <div class="lg:col-span-2">
+                </div>
+                <div class="lg:col-span-1">
+                  <%= image_tag asset_path("if.png"), class: "h-12 w-12 lg:col-span-1 rounded-full" %>
+                </div>
+                <div class="lg:col-span-8 text-left">
+                
+                  <div class="max-w-none text-gray-900 <%= 'font-bold' if f.read == false %>">
+                    <p><%= f.content %></p>
+                  </div>
+                  <span class="text-sm text-gray-500 <%= 'font-bold' if f.read == false %>"><%= f.created_at.strftime("%d %b, %Y") %></span>
+                </div>
+              </button>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+      </div>
+      <div class="mr-4 space-y-6 sm:px-6 lg:col-span-2 lg:px-0">
+      </div>
+    </div>
+  </main>
+</div>

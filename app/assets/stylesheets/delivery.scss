@@ -1,0 +1,16 @@
+.delivery-button {
+  a.active {
+    border-color: transparent !important;
+    --tw-ring-color: rgb(99, 102, 241) !important;
+    box-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color) !important;
+    &:hover {
+      background-color: white !important;
+    }
+  }
+  a.inactive {
+    border-color: rgb(209, 213, 219);
+    &:hover {
+      background-color: white !important;
+    }
+  }
+}

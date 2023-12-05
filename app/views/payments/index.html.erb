@@ -1,0 +1,62 @@
+<div class="h-screen bg-white">
+  <main class="mx-auto max-w-7xl pb-10 lg:py-12 lg:px-8">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-5">
+      <%= render "profiles/sidebar" %>
+      <!-- Payment details -->
+      <div class="space-y-6 sm:px-6 lg:col-span-10 lg:px-0">
+        <section aria-labelledby="billing-history-heading">
+          <div class="bg-white pt-6 sm:overflow-hidden sm:rounded-md">
+            <div class="px-4 sm:px-6">
+              <h2 id="billing-history-heading" class="text-lg font-medium leading-6 text-gray-900"> My orders </h2>
+            </div>
+            <div class="mt-6 flex flex-col">
+              <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                  <div class="overflow-hidden border-t border-gray-200">
+                    <table class="min-w-full divide-y divide-gray-200">
+                      <thead class="bg-white">
+                        <tr>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Date</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Description</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Amount</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Status</th>
+                          <!--
+                            `relative` is added here due to a weird bug in Safari that causes `sr-only` headings to introduce overflow on the body on mobile.
+                          -->
+                          <th scope="col" class="relative px-6 py-3 text-left text-sm font-medium text-gray-900"></th>
+                          <th scope="col" class="relative px-6 py-3 text-left text-sm font-medium text-gray-900">
+                            <span class="sr-only">View receipt</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y text-center divide-gray-200 bg-white">
+                        <% @reservations.each do |f| %>
+                          <tr>
+                            <td class="whitespace-nowrap px-6 py-4 text-sm font-medium text-gray-900">
+                              <time datetime="2020-01-01"><%= f.payment.created_at.to_formatted_s(:us_short_date) %></time>
+                            </td>
+                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-900"><%= "#{f.experience.name} - #{f.delivery_date.to_formatted_s(:us_short_date)}" %></td>
+                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-900"><%= humanized_money_with_symbol(f.payment.total) %></td>
+                            <td class="whitespace-nowrap px-6 py-4 text-sm font-medium">
+                              <%= link_to "#{f.status}", payments_path, class: "#{'text-gray-600' if f.status == "declined"} #{'text-orange-600' if f.status == "submitted"} #{'text-green-700' if f.status == "confirmed"}" %>
+                            </td>
+                            <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
+                              <%= link_to "View order", reservation_confirmation_path(f.id), class: "text-indigo-600 hover:text-indigo-700", target: :_blank %>
+                            </td>
+                            <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium ">
+                              <%= link_to "Write a review", new_review_path(f.experience), class: "text-indigo-600 hover:text-indigo-700 #{'hidden' if (f.status != "confirmed")||(f.delivery_date >= Date.today)}", target: :_blank %>
+                            </td>
+                          </tr>                        
+                        <% end %>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>

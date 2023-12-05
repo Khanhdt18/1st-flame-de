@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Customized Parties and Events Booking Site</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <%= favicon_link_tag asset_path("if.png") %>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.2.0/dist/css/datepicker.min.css">
+
+    <% if controller_name == "reservations" && action_name == "new" %>
+      <%= stripe_javascript_tag %>
+    <% end %>
+    <script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD2HkYjBu7eBVHvjYPDZPUXau-p3PZaRac&callback=initMap">
+    </script>    
+  </head>
+
+  <body>
+    <%= render "layouts/header" %>
+    <%= yield %>
+    <!-- Footer -->
+
+    <footer class="fixed absolute bottom-0 mt-96 sticky inset-x-0 text-center bg-white border-t-2 border-gray-100  ">
+     
+      <nav class="sm:flex p-3 sm:justify-center sm:space-x-12">
+        <div>
+          <a href="#" class="text-sm leading-6 text-gray-600 hover:text-gray-900">&copy; 2023 1st-flame UG</a>
+        </div>
+        <div>
+          <%= link_to "Terms & Conditions/ AGB", terms_path, target: "_blank", class: "text-sm leading-6 text-gray-600 hover:text-gray-900" %>
+        </div>
+        <div>
+          <%= link_to "Privacy", privacy_path, target: "_blank", class: "text-sm leading-6 text-gray-600 hover:text-gray-900" %>
+        </div>
+        <div>
+          <%= link_to "Help", help_path, target: "_blank", class: "text-sm leading-6 text-gray-600 hover:text-gray-900" %>
+        </div>
+        <div>
+          <%= link_to "Impressum", impressum_path, target: "_blank", class: "text-sm leading-6 text-gray-600 hover:text-gray-900" %>
+        </div>
+      </nav>
+      
+    </footer>
+    <!-- Cookies --> 
+    <%= turbo_frame_tag :cookie_consent, src: cookies_path if session[:cookie_consent].nil? %>
+
+
+  </body>
+
+
+  
+</html>

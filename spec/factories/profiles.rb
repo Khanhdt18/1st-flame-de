@@ -1,0 +1,12 @@
+FactoryBot.define do
+  factory :profile do
+    user { nil }
+    address_1 { "MyString" }
+    address_2 { "MyString" }
+    city { Faker::Address.city }
+    state { Faker::Address.state }
+    country_code { Faker::Address.country_code }
+    latitude { 1.5 }
+    longitude { 1.5 }
+  end
+end

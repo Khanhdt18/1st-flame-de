@@ -1,0 +1,85 @@
+<div class="h-screen bg-white">
+  <main class="mx-auto max-w-7xl pb-10 lg:py-12 lg:px-8">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-5">
+      <%= render "client/dashboard/sidebar" %>
+      <!-- Payment details -->
+      <div class="space-y-6 sm:px-6 lg:col-span-10 lg:px-0">
+        <section aria-labelledby="billing-history-heading">
+          <div class="bg-white pt-6 sm:overflow-hidden sm:rounded-md">
+            <div class="px-4 sm:px-6">
+              <h2 id="billing-history-heading" class="text-lg font-medium leading-6 text-gray-900"> Customer orders / payments </h2>
+            </div>
+            <div class="mt-6 flex flex-col">
+              <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                  <div class="overflow-hidden border-t border-gray-200">
+                    <table class="min-w-full divide-y divide-gray-200">
+                      <thead class="bg-white">
+                        <tr>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Order date</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Experience - Delivery date</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Customer</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Amount</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900"></th>
+                          <!--
+                            `relative` is added here due to a weird bug in Safari that causes `sr-only` headings to introduce overflow on the body on mobile.
+                          -->
+                          <th scope="col" class="relative px-6 py-3 text-left text-sm font-medium text-gray-500">
+                            <span class="sr-only">View receipt</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-gray-200 bg-white">
+                        <% current_user.customer_reservations.each do |f| %>
+                          <% if f.status == "submitted" %>
+                            <tr>
+                              <td class="whitespace-nowrap text-center px-2 py-2 text-sm font-medium text-gray-900">
+                                <time datetime="2020-01-01"><%= f.payment.created_at.to_formatted_s(:us_short_date) %></time>
+                              </td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= "#{f.experience.name} - #{f.delivery_date.to_formatted_s(:us_short_date)}" %></td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= f.user.full_name %></td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= humanized_money_with_symbol(f.payment.total) %></td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-right text-sm font-medium">
+                                <%= link_to "To confirm", new_client_payment_path(f.id), class: "text-orange-600 hover:text-orange-900", target: :_blank %>
+                              </td>
+                            </tr>  
+                          <% end %>  
+                          <% if f.status == "confirmed" %>
+                            <tr>
+                              <td class="whitespace-nowrap text-center px-2 py-2 text-sm font-medium text-gray-900">
+                                <time datetime="2020-01-01"><%= f.payment.created_at.to_formatted_s(:us_short_date) %></time>
+                              </td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= "#{f.experience.name} - #{f.delivery_date.to_formatted_s(:us_short_date)}" %></td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= f.user.full_name %></td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= humanized_money_with_symbol(f.payment.total) %></td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-right text-sm font-medium">
+                                <%= link_to "Confirmed", client_reservation_confirmation_path(f.id), class: "text-indigo-600 hover:text-indigo-700", target: :_blank %>
+                              </td>
+                            </tr>  
+                          <% end %>   
+                          <% if f.status == "declined" %>
+                            <tr>
+                              <td class="whitespace-nowrap text-center px-2 py-2 text-sm font-medium text-gray-900">
+                                <time datetime="2020-01-01"><%= f.payment.created_at.to_formatted_s(:us_short_date) %></time>
+                              </td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= "#{f.experience.name} - #{f.delivery_date.to_formatted_s(:us_short_date)}" %></td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= f.user.full_name %></td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= humanized_money_with_symbol(f.payment.total) %></td>
+                              <td class="whitespace-nowrap px-2 py-2 text-center text-right text-sm font-medium">
+                                <%= link_to "Declined", client_reservation_confirmation_path(f.id), class: "text-gray-600 hover:text-gray-900", target: :_blank %>
+                              </td>
+                            </tr>  
+                          <% end %>                       
+                        <% end %>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>

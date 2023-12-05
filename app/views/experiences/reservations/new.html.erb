@@ -1,0 +1,206 @@
+<div class="bg-white">
+  <div class="mx-auto max-w-2xl px-4 pt-16 pb-24 sm:px-6 lg:max-w-7xl lg:px-8">
+    <div 
+      class="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16" 
+      data-service-fee = "<%= @experience.service_fee %>"
+      data-delivery-fee = "<%= @experience.delivery_fee %>"
+      data-price = "<%= @experience.price %>" 
+      data-delivery-date = "<%= @delivery_date %>"
+      data-delivery-time = "<%= @delivery_time %>" 
+      data-quantity = "<%= @quantity %>" 
+      data-subtotal = "<%= @subtotal %>"  
+      data-total = "<%= @total %>"   
+    >
+      <div>
+        <div class="mt-10 lg:mt-0">
+          <div class="">
+            <h2 class="text-lg font-medium text-gray-900">Delivery details</h2>
+              <div class="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4">
+                <div class="sm:col-span-2">
+                  <div class="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4 delivery-button">
+                    <!--
+                      Checked: "border-transparent", Not Checked: "border-gray-300"
+                      Active: "ring-2 ring-indigo-500"
+                    -->
+                    <a href="#" class="relative flex cursor-pointer rounded-lg border p-4 shadow-sm focus:outline-none active">
+                      <span class="flex flex-1">
+                        <span class="flex flex-col">
+                          <span id="delivery-method-0-label" class="block text-md font-medium text-gray-900">Your current address</span>
+                        </span>
+                      </span>
+                      <!--
+                        Not Checked: "hidden"
+                        Heroicon name: mini/check-circle
+                      -->
+                      <svg class="h-5 w-5 text-indigo-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                      </svg>
+                      <!--
+                        Active: "border", Not Active: "border-2"
+                        Checked: "border-indigo-500", Not Checked: "border-transparent"
+                      -->
+                    </a>
+      
+                    <!--
+                      Checked: "border-transparent", Not Checked: "border-gray-300"
+                      Active: "ring-2 ring-indigo-500"
+                    -->
+                    <%= link_to profile_path(current_user.profile), class:"relative flex cursor-pointer rounded-lg border p-4 shadow-sm focus:outline-none inactive" do %>
+                      <span class="flex flex-1">
+                        <span class="flex flex-col">
+                          <span id="delivery-method-1-label" class="block text-md font-medium text-gray-900">Update delivery address </span>
+                        </span>
+                      </span>
+                        <!--
+                          Not Checked: "hidden"
+                          Heroicon name: mini/check-circle
+                        -->
+                      <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                      </svg>
+                        <!--
+                          Active: "border", Not Active: "border-2"
+                          Checked: "border-indigo-500", Not Checked: "border-transparent"
+                        -->
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="font-medium mt-10 ">
+            <h3 class="text-sm text-gray-500 mt-2"> <%= current_user.profile.first_name %> <%= current_user.profile.last_name %> </h3> 
+            <h3 class="text-sm text-gray-500 mt-1"> <%= current_user.profile.address_1 %>, <%= current_user.profile.address_2 %> </h3>  
+            <h3 class="text-sm text-gray-500 mt-1"> <%= current_user.profile.zip_code %> <%= current_user.profile.city %>,  <%= current_user.profile.country_code %></h3>
+            <h3 class="text-sm text-gray-500 mt-1"> <%= current_user.profile.phone_number %></h3>
+          </div>
+
+          <!-- Payment -->
+          <div class="mt-20">
+            <div data-controller="stripe-elements">
+              <span class="text-lg font-medium text-gray-900">Payment </span>
+              
+              <fieldset class="mt-0 hidden">
+                <legend class="sr-only">Payment type</legend>
+              </fieldset>
+              
+              <%= 
+                stripe_elements_tag(
+                  submit_path: reservation_payments_path(
+                    experience_id: @experience.id,
+                    user_id: current_user.id,
+                    delivery_date: @delivery_date,
+                    delivery_time: @delivery_time,
+                    quantity: @quantity,
+                    subtotal: @subtotal,
+                    service_fee: @experience.service_fee,
+                    delivery_fee: @experience.delivery_fee,
+                    total: @total,
+                    delivery_first_name: current_user.profile.first_name,
+                    delivery_last_name: current_user.profile.last_name,
+                    delivery_address_1: current_user.profile.address_1,
+                    delivery_address_2: current_user.profile.address_2,
+                    delivery_city: current_user.profile.city,
+                    delivery_zip_code: current_user.profile.zip_code,        
+                    delivery_phone_number: current_user.profile.phone_number,
+                    delivery_country_code: current_user.profile.country_code                                                                    
+                  )
+                ) 
+              
+              %> 
+            </div>
+  
+            <fieldset class="mt-4">
+              <span class="text-sm font-md text-orange-700"> (*) You won't be charged until your order is comfirmed by the service provider.</span> 
+            </fieldset>
+            <fieldset class="mt-4 hidden">
+              <h2 class="mt-3 text-md text-center font-medium text-gray-900"> Or </h2>
+            </fieldset>
+            <div class="mt-4 hidden">
+              <%= form_with local: true, url: reservation_payments_paypal_path do |f| %>
+                <%= f.hidden_field :experience_id, value: @experience.id %>
+                <%= f.hidden_field :user_id, value: current_user.id %> 
+                <%= f.hidden_field :experience_id, value: @experience.id %>
+                <%= f.hidden_field :delivery_date, value: @delivery_date %>
+                <%= f.hidden_field :delivery_time, value: @delivery_time %>
+                <%= f.hidden_field :quantity, value: @quantity %>
+                <%= f.hidden_field :subtotal, value: @subtotal %>
+                <%= f.hidden_field :service_fee, value: @experience.service_fee %>
+                <%= f.hidden_field :delivery_fee, value: @experience.delivery_fee %>
+                <%= f.hidden_field :total, value: @total %>
+                <%= f.hidden_field :delivery_first_name, value: current_user.profile.first_name %>
+                <%= f.hidden_field :delivery_last_name, value: current_user.profile.last_name %>
+                <%= f.hidden_field :delivery_address_1, value: current_user.profile.address_1 %>
+                <%= f.hidden_field :delivery_city, value: current_user.profile.city %>
+                <%= f.hidden_field :delivery_zip_code, value: current_user.profile.zip_code %>
+                <%= f.hidden_field :delivery_phone_number, value: current_user.profile.phone_number %>
+                <%= f.hidden_field :delivery_country_code, value: @quantity %> 
+                <button type="submit" class="w-full flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700">PayPal checkout </button>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      
+      <!-- Order summary -->
+      <div class="mt-10 lg:mt-0">
+        <h2 class="text-lg font-medium text-gray-900">Order summary</h2>
+        <div class="mt-4 rounded-lg border border-gray-200 bg-white shadow-sm">
+          <h3 class="sr-only">Items in your cart</h3>
+          <ul role="list" class="divide-y divide-gray-200">
+            <li class="flex py-6 px-4 sm:px-6">
+              <div class="flex-shrink-0">
+                <%= image_tag @experience.default_image, class: "h-30 w-40 rounded-lg" %>
+              </div>
+
+              <div class="ml-6 flex flex-1 flex-col">
+                <div class="flex">
+                  <div class="min-w-0 flex-1">
+                    <h4 class="text-sm">
+                      <a class="font-medium text-gray-700 hover:text-gray-800"><%= @experience.name %></a>
+                    </h4>
+                    <p class="mt-1 text-sm text-gray-500">Brazilian grill in your garden</p>
+                    <p class="mt-1 text-sm text-gray-500", data-reservation-component-transfer-target="delivery_date"><%= @delivery_date %></p>
+                    <p class="mt-1 text-sm text-gray-500", data-reservation-component-transfer-target="delivery_time"><%= @delivery_time %></p>
+                  </div>
+
+                  <div class="ml-4 flow-root flex-shrink-0">
+                    <button type="button" class="-m-2.5 flex items-center justify-center bg-white p-2.5 text-gray-400 hover:text-gray-500">
+                      <span class="sr-only">Remove</span>
+                      <!-- Heroicon name: mini/trash -->
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-1 items-end justify-between pt-2">
+                  <p class="mt-1 text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.price) %> </p>
+                  <p class="mt-1 text-sm text-gray-500", data-reservation-component-transfer-target="quantity"> Quantity: <%= @quantity %></p>
+                </div>
+              </div>
+            </li>
+
+            <!-- More products... -->
+          </ul>
+          <dl class="space-y-6 border-t border-gray-200 py-6 px-4 sm:px-6">
+            <div class="flex items-center justify-between">
+              <dt class="text-base font-medium">Subtotal :</dt>
+              <dd class="text-base font-medium text-gray-900", data-reservation-component-transfer-target="subtotal"><%= humanized_money_with_symbol(@subtotal) %></dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-sm">Serice fee</dt>
+              <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol @experience.service_fee %></dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-sm">Delivery fee</dt>
+              <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol @experience.delivery_fee %></dd>
+            </div>
+            <div class="flex items-center justify-between border-t border-gray-200 pt-6">
+              <dt class="text-base font-medium">Total :</dt>
+              <dd class="text-base font-medium text-gray-900"><%= humanized_money_with_symbol(@total) %></span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  

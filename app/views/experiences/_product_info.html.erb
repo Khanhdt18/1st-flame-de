@@ -1,0 +1,129 @@
+<!-- Product info -->
+<div class="mx-auto max-w-2xl px-4 pt-10 pb-16 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pt-16 lg:pb-24">
+  <div class="lg:col-span-2 lg:grid  lg:grid-cols-6">
+    <h1 class="text-2xl lg:col-span-5 font-bold tracking-tight text-gray-900 sm:text-2xl"><%= @experience.categories.first.category_1 %> service served by <%= @experience.user.profile.full_name %></h1>
+    <%= link_to '#provider' do %>
+      <%= image_tag @experience.user.profile.picture.present? ? @experience.user.profile.picture : default_profile_picture , class: "h-14 w-14 rounded-full", alt:  @experience.user.full_name %>
+    <% end %>
+  </div>
+
+  <!-- Reservation Componet -->
+  <div 
+    class="lg:row-span-3 rounded-lg border border-gray-200 bg-white shadow-sm" 
+    data-controller="reservation-component"
+    data-disable-dates="<%= @experience.disable_dates %>"
+    data-default-delivery-date="<%= Date.today.to_formatted_s(:us_short_date) %>"
+    data-service-fee = "<%= @experience.service_fee %>"
+    data-delivery-fee = "<%= @experience.delivery_fee %>"
+    data-price = "<%= @experience.price %>"
+    data-category-1 = "<%= @experience.categories.first.category_1 %>"
+    data-category-2 = "<%= @experience.categories.first.category_2 %>"
+    data-category-3 = "<%= @experience.categories.first.category_3 %>" 
+  >
+    
+    <ul role="list" class="divide-y divide-gray-200">
+      <li class=" py-6 px-4 sm:px-6">
+        <h2 class="text-2xl font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.price) %> per service unit</h2>
+        
+        <div class="isolate -space-y-px rounded-md shadow-sm mt-6">
+          <div class="relative rounded-md rounded-b-none border border-gray-300 px-3 py-2 focus-within:z-10 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
+            <label for="name" class="block text-xs font-medium text-gray-900 uppercase">Delivery date</label>
+            <input 
+              type="text" 
+              name="name" 
+              id="name" 
+              class="block w-full border-0 p-0 text-gray-900 placeholder-gray-500 focus:ring-0 sm:text-sm" 
+              placeholder="<%= Date.today.to_formatted_s(:us_short_date) %>"
+              data-reservation-component-target="delivery_date"
+            >
+          </div>
+          <div class="relative rounded-md rounded-t-none border border-gray-300 px-3 py-2 focus-within:z-10 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
+            <label for="job-title" class="block text-xs font-medium text-gray-900 uppercase">Delivery time</label>
+            <input 
+              type="text" 
+              name="job-title" 
+              id="job-title" 
+              class="block w-full border-0 p-0 text-gray-900 placeholder-gray-500 focus:ring-0 sm:text-sm" 
+              placeholder="17:00"
+              data-reservation-component-target="delivery_time"
+            >
+          </div>
+        </div>
+
+        <dl class="space-y-6 mt-6">
+          <div class="flex items-center justify-between">
+            <dt class="text-sm">Item price</dt>
+            <dd class="text-sm font-medium text-gray-900" , data-reservation-component-target="price"><%= humanized_money_with_symbol(@experience.price) %> </dd>
+          </div>
+          <div class="flex items-center justify-between <%= 'hidden' if (@experience.categories.first.category_1 != "Food")&&(@experience.categories.first.category_1 != "Drinks")&&(@experience.categories.first.category_2 != "Food")&&(@experience.categories.first.category_2 != "Drinks")&&(@experience.categories.first.category_3 != "Food")&&(@experience.categories.first.category_3 != "Drinks") %>">
+            <dt class="text-sm">Quantity</dt>
+            <select id="quantity" 
+              data-action="change->reservation-component#updateSubtotal"
+              data-action="change->reservation-component#updateTotal"  
+              data-reservation-component-target="quantity" 
+              name="quantity" 
+              class="rounded-md border border-gray-300 text-left text-base font-medium text-gray-700 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm"
+            >
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+        </dl>
+      </li>
+    </ul>
+
+
+
+    <dl class="space-y-6 border-t border-gray-200 py-6 px-4 sm:px-6">
+      <div class="flex items-center justify-between">
+        <dt class="text-base font-medium">Subtotal :</dt>
+        <dd class="text-base font-medium text-gray-900">€<span data-reservation-component-target="subtotal">0.00</span></dd>
+      </div>
+      <div class="flex items-center justify-between">
+        <dt class="text-sm">Service fee</dt>
+        <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.service_fee) %></dd>
+      </div>
+      <div class="flex items-center justify-between">
+        <dt class="text-sm">Delivery fee</dt>
+        <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.delivery_fee) %></dd>
+      </div>
+      <div class="flex items-center justify-between border-t border-gray-200 pt-6">
+        <dt class="text-base font-medium">Total :</dt>
+        <dd class="text-base font-medium text-gray-900">€<span data-reservation-component-target="total">0.00</span></dd>
+      </div>
+      <div class="pt-2">
+        <button 
+          data-submit-url="<%= new_experience_reservation_path(@experience) %>" 
+          data-action="reservation-component#submitReservationComponent"
+          type="submit" 
+          class="w-full rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Confirm order
+        </button>
+      </div>
+    </dl>
+  </div>
+
+  <div class="py-10 lg:col-span-2 lg:col-start-1 lg:pt-6 lg:pb-16 lg:pr-8">
+    <!-- Description and details -->
+    <div>
+      <h3 class="sr-only">Description</h3>
+
+      <div class="space-y-6">
+        <p class="text-base text-gray-900"><%= truncate @experience.description, length: 500 %></p>
+        
+        <% if @experience.description.length > 500 %>
+          <%= link_to "Show more >", "", class: "text-lg font-medium underline", data: { action: "experience#readDescription" } %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= render "shared/modal", modal_trigger_id: "experience-description-trigger", modal_content: "experiences/experience_description", content_params: { experience: @experience } %>

@@ -1,0 +1,104 @@
+<div class="h-screen bg-white">
+  <main class="mx-auto max-w-7xl pb-10 lg:py-12 lg:px-8">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-5">
+      <%= render "client/dashboard/sidebar" %>
+      <!-- Calendar details -->
+      <div class="space-y-6 sm:px-6 lg:col-span-10 lg:px-0">
+        <div>
+          <div class="grid grid-cols-3 relative items-start">
+            <div
+              class="ml-20" 
+              data-date="<%= Date.today.to_formatted_s(:us_short_date) %>"
+              data-controller="calendar"
+              data-user-id ="<%= current_user.id %>"
+              data-disable-dates="<%= current_user.user_disable_dates %>"
+              data-default-delivery-date="<%= Date.today.to_formatted_s(:us_short_date) %>"
+              data-calendar-target="unavailable_date" 
+            >
+            </div>
+            <div class="relative col-span-2 ml-36">
+              <h2 class="text-base font-semibold leading-6 text-gray-900">Confirm your unavailable date</h2>
+              <p class="text-sm italic leading-6 text-orange-600">* Note: You cannot undone after confirmation</p> 
+              <h2 class="text-2xl w-80 text-center mt-6 font-medium text-gray-900"><%= @unavailable_date %> </h2>
+              <div class="grid grid-cols-2 w-80 relative items-start"> 
+                <%= form_with model: @user, class: "w-32", local: true, url: client_calendar_index_path() do |f| %>
+                  <%= f.hidden_field :unavailable_date, value: @unavailable_date %>
+                  <div class="pt-6">
+                    <button 
+                      type="submit" 
+                      class="w-32 rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Confirm
+                    </button>
+                  </div>
+                <% end %>
+
+                <%= link_to client_calendar_path(current_user.id) do %>
+                  <div class="pt-6">
+                    <button 
+                      type="submit" 
+                      class="w-32 rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Cancel
+                    </button>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+
+          </div>
+          <div class="space-y-6 sm:px-6 lg:col-span-10 lg:px-0">
+            <section aria-labelledby="billing-history-heading">
+              <div class="bg-white pt-6 mt-4 sm:overflow-hidden sm:rounded-md">
+                <div class="px-4 sm:px-6">
+                  <h2 id="billing-history-heading" class="text-lg font-medium leading-6 text-gray-900"> Upcoming events </h2>
+                </div>
+                <div class="mt-4 flex flex-col">
+                  <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                    <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                      <div class="overflow-hidden border-t border-gray-200">
+                        <table class="min-w-full divide-y divide-gray-200">
+                          <thead class="bg-white">
+                            <tr>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Delivery date</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Delivery time</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Experience</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Customer</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Amount</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900"></th>
+                              <!--
+                                `relative` is added here due to a weird bug in Safari that causes `sr-only` headings to introduce overflow on the body on mobile.
+                              -->
+                              <th scope="col" class="relative px-6 py-3 text-left text-sm font-medium text-gray-500">
+                                <span class="sr-only">View receipt</span>
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-200 bg-white">
+                            <% current_user.customer_reservations.each do |f| %>
+                              <% if f.status == "confirmed" %>
+                                <tr>
+                                  <td class="whitespace-nowrap px-6 py-4 text-sm font-medium text-gray-900">
+                                    <time datetime="2020-01-01"><%= f.delivery_date.to_formatted_s(:us_short_date) %></time>
+                                  </td>
+                                  <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-900"><%= f.delivery_time%></td>
+                                  <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500"><%= f.experience.name %></td>
+                                  <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500"><%= "#{f.user.full_name} - #{f.delivery_address_1}, #{f.delivery_zip_code}, #{f.delivery_city}" %></td>
+                                  <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500"><%= humanized_money_with_symbol(f.payment.total) %></td>
+                                  <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
+                                    <%= link_to "View Experience", experience_path(f.experience), class: "text-orange-600 hover:text-orange-900", target: :_blank %>
+                                  </td>
+                                </tr>
+                              <% end %>                     
+                            <% end %>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+    
+      </div>
+    </div>
+  </main>
+</div>

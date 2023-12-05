@@ -1,0 +1,34 @@
+<%= turbo_frame_tag :cookie_consent do %>
+  <div id="exampleModal" class="absolute">
+    <div class="pointer-events-none fixed inset-x-0 bottom-0 px-6 pb-6">
+    <div class="pointer-events-auto max-w-xl rounded-xl bg-white p-6 shadow-lg ring-1 ring-gray-900/10">
+     <p class="text-md font-bold leading-6 text-gray-900">Diese Website befindet sich in der Entwicklung. Bitte besuchen Sie uns nicht, wenn Sie nicht unsere Entwickler oder Testbenutzer sind.</p>
+     <a class="text-sm leading-6 text-gray-900">Der gesamte Inhalt dient Testzwecken. Auf dieser Website ist keine kommerzielle Aktivität möglich</a> 
+     <p class="text-md hidden font-bold leading-6 text-gray-900">We use cookies</p> 
+     <a class="text-sm hidden leading-6 text-gray-900">Click “Accept” to enable 1st flame to use cookies to personalize this site, and to deliver ads and measure their effectiveness on other apps and websites, including social media. Click “Reject” if you do not want us to use cookies for this purpose. See our </a> <%= link_to "cookie policy", cookie_policy_path, target: "__blank", class: "hidden font-semibold text-indigo-600" %>.
+      <div class="mt-4 flex items-center gap-x-5">
+        <%= button_to "Akzeptieren", 
+          cookie_consent_path(consent: true),
+          method: :post,
+          class: "rounded-md bg-gray-900 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900",
+          onclick: "hideModal()" 
+        %>
+        <%= button_to "Reject", 
+          cookie_consent_path(consent: false),
+          method: :post,
+          class: "hidden text-sm font-semibold leading-6 text-gray-900",
+          onlick: "hideModal()"
+        %> 
+      </div>
+    </div>
+  </div>
+  <script>
+    function hideModal() {
+      let consentModal = document.getElementById('exampleModal');
+        if (consentModal) {
+          let modalToHide = bootstrap.Modal.getInstance(consentModal)
+          modalToHide.hide();
+        }
+      }
+  </script>
+<% end %>

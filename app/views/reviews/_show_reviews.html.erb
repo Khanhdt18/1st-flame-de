@@ -1,0 +1,63 @@
+<!-- Product info -->
+<div class="mx-auto max-w-2xl px-4 pt-10 pb-16 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-4 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pt-16 lg:pb-24">
+  <div class="lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
+    <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Delicious brazilian grill at your back yard</h1>
+  </div>
+
+  <!-- Reservation Componet -->
+  <div class="mt-0 lg:col-span-2 lg:row-span-3">
+    <div class="mt-0 lg:mt-0">
+      <div class="bg-white mt-0">
+        <h2 class="text-2xl font-bold tracking-tight text-gray-900">Thanks for sharing!</h2>
+        <h4 class="text-1xl tracking-tight text-gray-900">Your feedback is being reviewed.</h4>
+        <div class="flex items-center mt-6">
+          <%= image_tag current_user.profile.picture, class: "h-12 w-12 rounded-full", alt: current_user.full_name %>
+          <div class="ml-4">
+            <h4 class="mt-0 text-sm font-bold text-gray-900"><%= current_user.full_name %></h4>
+            <div class="mt-1 flex items-center">
+              <% 
+                review_star_classes = ["text-gray-300", "text-gray-300", "text-gray-300", "text-gray-300", "text-gray-300"] 
+                @review.rating.times do |i|
+                  review_star_classes[i] = "text-yellow-400"
+                end
+              %>
+
+              <% review_star_classes.each do |star_class| %>
+                <svg class="flex-shrink-0 h-5 w-5 <%= star_class %>" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd" />
+                </svg>
+              <% end %>   
+            </div>
+            <p class="sr-only"><%= @review.rating %> out of 5 stars</p>
+          </div>
+        </div>
+        <div class="mt-4 space-y-6 text-base text-gray-900">
+          <p><%= @review.title %></p>
+        </div>
+        <div class="mt-4 space-y-6 text-base italic text-gray-500">
+          <p><%= @review.body %></p>
+        </div>
+      </div>
+      <%= link_to root_path do %>
+        <button type="button" class=" mt-10 items-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Continue shopping</button>
+      <% end %>
+    </div>  
+  </div>
+
+  <div class="py-10 lg:col-span-2 lg:col-start-1 lg:border-r lg:border-gray-200 lg:pt-6 lg:pb-16 lg:pr-8">
+    <!-- Description and details -->
+    <div>
+      <h3 class="sr-only">Description</h3>
+
+      <div class="space-y-6">
+        <p class="text-base text-gray-900"><%= truncate @experience.description, length: 500 %></p>
+        
+        <% if @experience.description.length > 500 %>
+          <%= link_to "Show more >", "", class: "text-lg font-medium underline", data: { action: "experience#readDescription" } %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= render "shared/modal", modal_trigger_id: "experience-description-trigger", modal_content: "experiences/experience_description", content_params: { experience: @experience } %>

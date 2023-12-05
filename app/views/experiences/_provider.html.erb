@@ -1,0 +1,62 @@
+<div class="bg-white" id="provider">
+  <div class="mx-auto max-w-2xl py-6 px-4 sm:py-24 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-12 lg:gap-x-8 lg:py-6 lg:px-8">
+    <div class="lg:col-span-6">
+      <div class="flex items-center mt-2">
+        <%= image_tag @experience.user.profile.picture.present? ? @experience.user.profile.picture : default_profile_picture, class: "h-16 w-16 rounded-full", alt:  @experience.user.full_name %> 
+        <div class="ml-4">
+          <h4 class="mt-0 text-lg font-bold text-gray-900">Serviced by <%= @experience.user.full_name %></h4>
+
+          <p class="mt-3 text-sm text-gray-500"> Joined in <%=  @experience.user.created_at.strftime("%B %Y") %> </p>
+      
+        </div>
+      </div>
+      <div class="flex items-center mt-6">
+        <svg class="flex-shrink-0 h-5 w-5 black" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd" />
+        </svg>
+        <p class=" mt-1 ml-4 text-sm text-gray-900">  <%=  @experience.user.total_reviews %> reviews </p>
+        <svg class="ml-6 flex-shrink-0 h-5 w-5 black" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+          <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08zm3.094 8.016a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+        </svg>
+        <p class=" mt-1 ml-4 text-sm text-gray-900">Identity verified </p>
+      </div>
+      <div class="flex items-center mt-6">
+        <!-- Introduction -->
+        <div>
+          <h3 class="sr-only">Introduction</h3>
+    
+          <div class="space-y-6">
+            <p class="text-base text-gray-900"><%= truncate @experience.user.profile.intro, length: 500 %></p>
+            
+            <% if @experience.user.profile.intro.length > 500 %>
+              <%= link_to "Show more >", "", class: "text-lg font-medium underline", data: { action: "experience#readIntroduction" } %>
+            <% end %>
+          </div>
+        </div>
+      </div> 
+    </div>
+
+    <div class="lg:col-span-6">
+      <div class="flex items-center mt-28">
+        <div class="space-y-6">
+          <p class="text-base text-gray-900">Languages: <%= @experience.user.profile.language_1 %> <%= @experience.user.profile.language_2 %> <%= @experience.user.profile.language_3 %></p>
+          <p class="text-base text-gray-900">Response rate: 100%</p> 
+          <p class="text-base text-gray-900">Response time: within 12 hours</p>
+        </div>
+      </div>
+      <div class="flex items-center mt-6 ">
+        <%= link_to new_inbox_conversation_path(@experience) do %>
+          <button type="button" class="items-center rounded-md border border-gray-900 bg-white-600 px-4 py-2 text-base font-medium text-gray-900 shadow-sm hover:bg-white-700 focus:outline-none focus:ring-2 focus:ring-white-500 focus:ring-offset-2">Contact Service Provider</button>
+        <% end %>
+      </div>
+      <div class="flex items-center mt-6 ">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
+          <path fill-rule="evenodd" d="M19.449 8.448L16.388 11a4.52 4.52 0 010 2.002l3.061 2.55a8.275 8.275 0 000-7.103zM15.552 19.45L13 16.388a4.52 4.52 0 01-2.002 0l-2.55 3.061a8.275 8.275 0 007.103 0zM4.55 15.552L7.612 13a4.52 4.52 0 010-2.002L4.551 8.45a8.275 8.275 0 000 7.103zM8.448 4.55L11 7.612a4.52 4.52 0 012.002 0l2.55-3.061a8.275 8.275 0 00-7.103 0zm8.657-.86a9.776 9.776 0 011.79 1.415 9.776 9.776 0 011.414 1.788 9.764 9.764 0 010 10.211 9.777 9.777 0 01-1.415 1.79 9.777 9.777 0 01-1.788 1.414 9.764 9.764 0 01-10.212 0 9.776 9.776 0 01-1.788-1.415 9.776 9.776 0 01-1.415-1.788 9.764 9.764 0 010-10.212 9.774 9.774 0 011.415-1.788A9.774 9.774 0 016.894 3.69a9.764 9.764 0 0110.211 0zM14.121 9.88a2.985 2.985 0 00-1.11-.704 3.015 3.015 0 00-2.022 0 2.985 2.985 0 00-1.11.704c-.326.325-.56.705-.704 1.11a3.015 3.015 0 000 2.022c.144.405.378.785.704 1.11.325.326.705.56 1.11.704.652.233 1.37.233 2.022 0a2.985 2.985 0 001.11-.704c.326-.325.56-.705.704-1.11a3.016 3.016 0 000-2.022 2.985 2.985 0 00-.704-1.11z" clip-rule="evenodd" />
+        </svg>
+        <p class=" w-80 text-sm ml-3 text-gray-900">To protect your payment, never transfer money or communicate outside of the 1st flame website.</p>  
+      </div>  
+    </div>
+  </div>
+</div>
+
+<%= render "shared/modal", modal_trigger_id: "provider-introduction-trigger", modal_content: "experiences/provider_introduction", content_params: { experience: @experience } %>

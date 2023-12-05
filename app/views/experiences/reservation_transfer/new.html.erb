@@ -1,0 +1,242 @@
+<div class="bg-gray-50">
+  <div class="mx-auto max-w-2xl px-4 pt-16 pb-24 sm:px-6 lg:max-w-7xl lg:px-8">
+    <div class="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
+      <div class="mt-10 lg:mt-0">
+        <div class="border-t border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">Delivery details</h2>
+          <div class="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4">
+            <div 
+              class="sm:col-span-2"
+              data-controller="reservation-component-back"
+              data-service-fee = "<%= @experience.service_fee %>"
+              data-delivery-fee = "<%= @experience.delivery_fee %>"
+              data-price = "<%= @experience.price %>" 
+              data-delivery-date = "<%= @delivery_date %>"
+              data-delivery-time = "<%= @delivery_time %>" 
+              data-quantity = "<%= @quantity %>" 
+              data-subtotal = "<%= @subtotal %>"  
+              data-total = "<%= @total %>"   
+            >
+              <div class="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4 delivery-button">
+                <!--
+                  Checked: "border-transparent", Not Checked: "border-gray-300"
+                  Active: "ring-2 ring-indigo-500"
+                -->
+                <a 
+                  data-back-submit-url="<%= new_experience_reservation_back_path(@experience) %>" 
+                  data-action="reservation-component-back#submitBackReservationComponent"
+                  type="submit" 
+                  class="relative flex cursor-pointer rounded-lg border p-4 shadow-sm focus:outline-none inactive">
+                  <span class="flex flex-1">
+                    <span class="flex flex-col">
+                      <span id="delivery-method-0-label" class="block text-md font-medium text-gray-900">Your place</span>
+                    </span>
+                  </span>
+                  <!--
+                    Not Checked: "hidden"
+                    Heroicon name: mini/check-circle
+                  -->
+                  <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                  </svg>
+                  <!--
+                    Active: "border", Not Active: "border-2"
+                    Checked: "border-indigo-500", Not Checked: "border-transparent"
+                  -->
+                </a>
+
+                <!--
+                  Checked: "border-transparent", Not Checked: "border-gray-300"
+                  Active: "ring-2 ring-indigo-500"
+                -->
+                <a href="#" class="relative flex cursor-pointer rounded-lg border p-4 shadow-sm focus:outline-none active">
+                  <span class="flex flex-1">
+                    <span class="flex flex-col">
+                      <span id="delivery-method-1-label" class="block text-md font-medium text-gray-900">Other address</span>
+                    </span>
+                  </span>
+                  <!--
+                    Not Checked: "hidden"
+                    Heroicon name: mini/check-circle
+                  -->
+                  <svg class="h-5 w-5 text-indigo-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                  </svg>
+                  <!--
+                    Active: "border", Not Active: "border-2"
+                    Checked: "border-indigo-500", Not Checked: "border-transparent"
+                  -->
+                </a>
+              </div>
+            </div>
+          </div>      
+          <div 
+            class="space-y-6 sm:px-6 lg:col-span-9 lg:px-0"
+            data-controller="reservation-component-other"
+            data-service-fee = "<%= @experience.service_fee %>"
+            data-delivery-fee = "<%= @experience.delivery_fee %>"
+            data-price = "<%= @experience.price %>" 
+            data-delivery-date = "<%= @delivery_date %>"
+            data-delivery-time = "<%= @delivery_time %>"
+            data-quantity = "<%= @quantity %>" 
+            data-subtotal = "<%= @subtotal %>"  
+            data-total = "<%= @total %>"     
+          >
+            <section aria-labelledby="payment-details-heading">
+              <div class="shadow sm:overflow-hidden sm:rounded-md">
+                <div>
+                  <p class="mt-10 text-md font-sm text-gray-900">Please fill in other address. </p>
+                  <div class="mt-6 grid grid-cols-4 gap-6">
+                    <div class="col-span-4 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700">First name </label>
+                      <input 
+                        type="text"
+                        class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-gray-900 focus:outline-none focus:ring-gray-900 sm:text-sm" 
+                        data-reservation-component-other-target="delivery_first_name"
+                      >
+                    </div>
+
+                    <div class="col-span-4 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700">Last name </label>
+                      <input 
+                        type="text"
+                        class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-gray-900 focus:outline-none focus:ring-gray-900 sm:text-sm" 
+                        data-reservation-component-other-target="delivery_last_name"
+                      >
+                    </div>
+
+                    <div class="col-span-4 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700">Address 1 </label>
+                      <input 
+                        type="text"
+                        class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-gray-900 focus:outline-none focus:ring-gray-900 sm:text-sm" 
+                        data-reservation-component-other-target="delivery_address_1"
+                      >
+                    </div>
+
+                    <div class="col-span-4 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700">Address 2 </label>
+                      <input 
+                        type="text"
+                        class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-gray-900 focus:outline-none focus:ring-gray-900 sm:text-sm" 
+                        data-reservation-component-other-target="delivery_address_2"
+                      >
+                    </div>
+
+                    <div class="col-span-4 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700">City </label>
+                      <input 
+                        type="text"
+                        class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-gray-900 focus:outline-none focus:ring-gray-900 sm:text-sm" 
+                        data-reservation-component-other-target="delivery_city"
+                      >
+                    </div>
+                    <div class="col-span-4 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700">Zip code </label>
+                      <input 
+                        type="text"
+                        class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-gray-900 focus:outline-none focus:ring-gray-900 sm:text-sm" 
+                        data-reservation-component-other-target="delivery_zip_code"
+                      >
+                    </div>
+
+                    <div class="col-span-4 sm:col-span-2">
+                      <label class="block text-sm font-medium text-gray-700">Phone number</label>
+                      <input 
+                        type="text"
+                        class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-gray-900 focus:outline-none focus:ring-gray-900 sm:text-sm" 
+                        data-reservation-component-other-target="delivery_phone_number"
+                      >
+                    </div>
+
+  
+                    <div class="bg-gray-50 px-4 py-3 text-right sm:px-6 col-span-4 sm:col-span-4">
+                      <button 
+                        data-other-submit-url="<%= new_experience_reservation_other_path(@experience) %>" 
+                        data-action="reservation-component-other#submitOtherReservationComponent"
+                        type="submit" 
+                        class= "inline-flex justify-center rounded-md border border-transparent mt-0 bg-indigo-600 hover:bg-indigo-700 py-2 px-5 text-sm font-medium text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2">Save
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>          
+            </section>
+          </div>
+        </div>
+      </div>
+      <!-- Order summary -->
+      <div class="mt-10 lg:mt-0"
+        data-controller="reservation-component-back"
+        data-controller="reservation-component-other"
+        data-service-fee = "<%= @experience.service_fee %>"
+        data-delivery-fee = "<%= @experience.delivery_fee %>"
+        data-price = "<%= @experience.price %>" 
+        data-delivery-date = "<%= @delivery_date %>"
+        data-delivery-time = "<%= @delivery_time %>" 
+        data-quantity = "<%= @quantity %>" 
+        data-subtotal = "<%= @subtotal %>"  
+        data-total = "<%= @total %>" 
+      >
+        <h2 class="text-lg font-medium text-gray-900">Order summary</h2>
+
+        <div class="mt-4 rounded-lg border border-gray-200 bg-white shadow-sm">
+          <h3 class="sr-only">Items in your cart</h3>
+          <ul role="list" class="divide-y divide-gray-200">
+            <li class="flex py-6 px-4 sm:px-6">
+              <div class="flex-shrink-0">
+                <%= image_tag @experience.default_image, class: "h-12 w-12 rounded-lg" %>
+              </div>
+
+              <div class="ml-6 flex flex-1 flex-col">
+                <div class="flex">
+                  <div class="min-w-0 flex-1">
+                    <h4 class="text-sm">
+                      <a class="font-medium text-gray-700 hover:text-gray-800"><%= @experience.name %></a>
+                    </h4>
+                    <p class="mt-1 text-sm text-gray-500">Brazilian grill in your garden</p>
+                    <p class="mt-1 text-sm text-gray-500", data-reservation-component-back-target="delivery_date", data-reservation-component-other-target="delivery_date"><%= @delivery_date %></p>
+                    <p class="mt-1 text-sm text-gray-500", data-reservation-component-back-target="delivery_time", data-reservation-component-other-target="delivery_date"><%= @delivery_time %></p>
+                  </div>
+
+                  <div class="ml-4 flow-root flex-shrink-0">
+                    <button type="button" class="-m-2.5 flex items-center justify-center bg-white p-2.5 text-gray-400 hover:text-gray-500">
+                      <span class="sr-only">Remove</span>
+                      <!-- Heroicon name: mini/trash -->
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-1 items-end justify-between pt-2">
+                  <p class="mt-1 text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.price) %> </p>
+                  <p class="mt-1 text-sm text-gray-500", data-reservation-component-other-target="quantity", data-reservation-component-back-target="quantity"> Quantity: <%= @quantity %></p>
+                </div>
+              </div>
+            </li>
+
+            <!-- More products... -->
+          </ul>
+          <dl class="space-y-6 border-t border-gray-200 py-6 px-4 sm:px-6">
+            <div class="flex items-center justify-between">
+              <dt class="text-base font-medium">Subtotal :</dt>
+              <dd class="text-base font-medium text-gray-900", data-reservation-component-other-target="subtotal", data-reservation-component-back-target="subtotal"><%= humanized_money_with_symbol(@subtotal) %></dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-sm">Serice fee</dt>
+              <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol @experience.service_fee %></dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-sm">Delivery fee</dt>
+              <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol @experience.delivery_fee %></dd>
+            </div>
+            <div class="flex items-center justify-between border-t border-gray-200 pt-6">
+              <dt class="text-base font-medium">Total :</dt>
+              <dd class="text-base font-medium text-gray-900",  data-reservation-component-back-target="total"><%= humanized_money_with_symbol(@total) %></span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  

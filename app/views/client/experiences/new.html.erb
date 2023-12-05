@@ -1,0 +1,127 @@
+<div class="h-screen bg-white">
+  <main class="mx-auto max-w-7xl pb-10 lg:py-12 lg:px-8">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-5">
+      <%= render "client/dashboard/sidebar" %>
+      <div class="space-y-6 sm:px-6 lg:col-span-9 lg:px-0">
+        <div class="overflow-hidden bg-white sm:rounded-md">
+          <%= form_with model: @experience, url: client_experiences_path, local: true do |f| %>
+            <div class="shadow sm:overflow-hidden sm:rounded-md">
+              <div class="space-y-6 bg-white py-6 px-4 sm:p-6">
+                <div>
+                  <h3 class="text-lg font-medium leading-6 text-gray-900">Add new Experience</h3>
+                  <p class="mt-1 text-sm text-gray-500">Use this form to offer a new experience.</p>
+                </div>
+      
+                <div class="grid grid-cols-6 gap-6 mt-6">
+                  <%= fields_for :categories do |u| %> 
+                    <div class="col-span-2 sm:col-span-2 lg:col-span-2 mt-6"> 
+                        <%= u.label :category, class: "block text-sm font-medium text-gray-700" %>
+                        <%= u.select :category_1, ["Please select", "Photography", "Food", "Drinks", "Music", "Games", "Decorations", "MCs", "Make up", "Venues"], {} , class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %>
+                    </div>
+                    <div class="hidden col-span-2 sm:col-span-2 lg:col-span-2"> 
+                        <%= u.label :category_2, 'Category 2 (*if multiple categories)', class: "block text-sm font-medium text-gray-700" %>
+                        <%= u.select :category_2, ["Please select","Photography", "Food", "Drinks", "Music", "Games", "Decorations", "MCs", "Make up", "Venues"], {} , class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %>
+                    </div>  
+                    <div class="hidden col-span-2 sm:col-span-2 lg:col-span-2"> 
+                        <%= u.label :category_3, class: "block text-sm font-medium text-gray-700" %>
+                        <%= u.select :category_3, ["Please select", "Photography", "Food", "Drinks", "Music", "Games", "Decorations", "MCs", "Make up", "Venues"], {} , class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %>
+                    </div> 
+                  <% end %>
+                  <div class="mt-4 col-span-6 sm:col-span-6 lg:col-span-6 grid grid-cols-6 gap-6"> 
+                    <div class="col-span-2 sm:col-span-2">
+                      <%= f.label :name, class: "block text-sm font-medium text-gray-700" %>
+                      <%= f.text_field :name, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                    </div>
+
+                    <div class="col-span-3 sm:col-span-3">
+                      <%= f.label :headline, class: "block text-sm font-medium text-gray-700" %>
+                      <%= f.text_field :headline, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                    </div> 
+                  </div> 
+                  <div class="col-span-6 mt-4">
+                    <%= f.label :description, class: "block text-sm font-medium text-gray-700" %>
+                    <%= f.text_area :description, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                  </div>
+
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2 mt-4">
+                    <%= f.label :price_cents, class: "block text-sm font-medium text-gray-700" %>
+                    <%= f.text_field :price_cents, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                  </div>
+    
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2 mt-4">
+                    <%= f.label :delivery_fee_cents, class: "block text-sm font-medium text-gray-700" %>
+                    <%= f.text_field :delivery_fee_cents, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                  </div>
+    
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2 mt-4">
+                    <%= f.label :service_fee_cents, class: "block text-sm font-medium text-gray-700" %>
+                    <%= f.text_field :service_fee_cents, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                  </div>
+  
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2 mt-4">
+                    <%= f.label :images, "Default image" %>
+                    <%= f.file_field :images %> 
+                  </div> 
+                  
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2 mt-4">
+                    <%= f.label :support_images_1, "Support image 1" %>
+                    <%= f.file_field :support_images_1 %> 
+                  </div>  
+                  
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2 mt-4">
+                    <%= f.label :support_images_2, "Support image 2" %>
+                    <%= f.file_field :support_images_2 %> 
+                  </div>  
+
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2 mt-2">
+                    <%= f.label :support_images_3, "Support image 3" %>
+                    <%= f.file_field :support_images_3 %> 
+                  </div> 
+                  
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2 mt-2">
+                    <%= f.label :support_images_4, "Support image 4" %>
+                    <%= f.file_field :support_images_4 %> 
+                  </div>  
+                  
+      
+                  <div class="col-span-3">
+                    <%= f.label :address_1, class: "block text-sm font-medium text-gray-700 mt-4" %>
+                    <%= f.text_field :address_1, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                  </div>  
+                  
+                  <div class="col-span-3">
+                    <%= f.label :address_2, class: "block text-sm font-medium text-gray-700 mt-4" %>
+                    <%= f.text_field :address_2, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                  </div>   
+      
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2">
+                    <%= f.label :city, class: "block text-sm font-medium text-gray-700 mt-4" %>
+                    <%= f.text_field :city, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                  </div>
+      
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2">
+                    <%= f.label :state, class: "block text-sm font-medium text-gray-700 mt-4" %>
+                    <%= f.text_field :state, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                  </div>
+      
+                  <div class="col-span-6 sm:col-span-6 lg:col-span-2">
+                    <%= f.label :zip_code, class: "block text-sm font-medium text-gray-700 mt-4" %>
+                    <%= f.text_field :zip_code, class: "mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %> 
+                  </div>
+                  
+                  <div class="col-span-6 sm:col-span-3">
+                    <%= f.label :country_code, "Country ", class: "block text-sm font-medium text-gray-700 mt-4" %>
+                    <%= f.country_select :country_code, { priority_countries: ["US", "DE", "GB", "FR"] }, class: "mt-1 block w-full rounded-md border border-gray-300 bg-white py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm" %>
+                  </div>
+                </div>
+              </div>
+              <div class=" px-4 py-3 text-right sm:px-6">
+                <button type="submit" class="inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Save</button>
+              </div>
+            </div>
+          <% end %> 
+        </div>        
+      </div>
+    </div>
+  </main>
+</div>
