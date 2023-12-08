@@ -1,5 +1,5 @@
 <aside class="py-6 px-2 sm:col-span-3 lg:col-span-3 lg:py-0 lg:px-0 profiles-sidebar">
-  <h3 class="text-2xl font-medium leading-6 text-gray-900">Messages</h3>
+  <h3 class="text-2xl font-medium leading-6 text-gray-900">Nachrichten</h3>
   <ul role="list" class="grid grid-cols-1 mt-6 ">
     <% @conversations.each do |f| %>
       <%= link_to inbox_conversation_path(f.id), class: "truncate justify-center items-center rounded-lg hover:bg-gray-100 #{'bg-gray-100' if  f.id.to_s == params[:id]}" do %>

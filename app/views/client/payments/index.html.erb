@@ -7,7 +7,7 @@
         <section aria-labelledby="billing-history-heading">
           <div class="bg-white pt-6 sm:overflow-hidden sm:rounded-md">
             <div class="px-4 sm:px-6">
-              <h2 id="billing-history-heading" class="text-lg font-medium leading-6 text-gray-900"> Customer orders / payments </h2>
+              <h2 id="billing-history-heading" class="text-lg font-medium leading-6 text-gray-900"> Kundenbestellungen/Zahlungen </h2>
             </div>
             <div class="mt-6 flex flex-col">
               <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -16,10 +16,10 @@
                     <table class="min-w-full divide-y divide-gray-200">
                       <thead class="bg-white">
                         <tr>
-                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Order date</th>
-                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Experience - Delivery date</th>
-                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Customer</th>
-                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Amount</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Auftragsdatum</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Erlebnisse - Liefertermin</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Kunden</th>
+                          <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900">Beträge</th>
                           <th scope="col" class="px-6 py-3 text-center text-sm font-semibold text-gray-900"></th>
                           <!--
                             `relative` is added here due to a weird bug in Safari that causes `sr-only` headings to introduce overflow on the body on mobile.
@@ -40,7 +40,7 @@
                               <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= f.user.full_name %></td>
                               <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= humanized_money_with_symbol(f.payment.total) %></td>
                               <td class="whitespace-nowrap px-2 py-2 text-center text-right text-sm font-medium">
-                                <%= link_to "To confirm", new_client_payment_path(f.id), class: "text-orange-600 hover:text-orange-900", target: :_blank %>
+                                <%= link_to "zu bestätigen", new_client_payment_path(f.id), class: "text-orange-600 hover:text-orange-900", target: :_blank %>
                               </td>
                             </tr>  
                           <% end %>  
@@ -53,7 +53,7 @@
                               <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= f.user.full_name %></td>
                               <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= humanized_money_with_symbol(f.payment.total) %></td>
                               <td class="whitespace-nowrap px-2 py-2 text-center text-right text-sm font-medium">
-                                <%= link_to "Confirmed", client_reservation_confirmation_path(f.id), class: "text-indigo-600 hover:text-indigo-700", target: :_blank %>
+                                <%= link_to "bestätigt", client_reservation_confirmation_path(f.id), class: "text-indigo-600 hover:text-indigo-700", target: :_blank %>
                               </td>
                             </tr>  
                           <% end %>   
@@ -66,7 +66,7 @@
                               <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= f.user.full_name %></td>
                               <td class="whitespace-nowrap px-2 py-2 text-center text-sm text-gray-500"><%= humanized_money_with_symbol(f.payment.total) %></td>
                               <td class="whitespace-nowrap px-2 py-2 text-center text-right text-sm font-medium">
-                                <%= link_to "Declined", client_reservation_confirmation_path(f.id), class: "text-gray-600 hover:text-gray-900", target: :_blank %>
+                                <%= link_to "abgelehnt", client_reservation_confirmation_path(f.id), class: "text-gray-600 hover:text-gray-900", target: :_blank %>
                               </td>
                             </tr>  
                           <% end %>                       

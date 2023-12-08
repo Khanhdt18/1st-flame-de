@@ -17,8 +17,8 @@
             >
             </div>
             <div class="relative col-span-2 ml-36">
-              <h2 class="text-base font-semibold leading-6 text-gray-900">Confirm your unavailable date</h2>
-              <p class="text-sm italic leading-6 text-orange-600">* Note: You cannot undone after confirmation</p> 
+              <h2 class="text-base font-semibold leading-6 text-gray-900">Bestätigen Sie das Datum, an dem Sie nicht verfügbar sind</h2>
+              <p class="text-sm italic leading-6 text-orange-600">* Hinweis: Sie können den Vorgang nach der Bestätigung nicht mehr rückgängig machen</p> 
               <h2 class="text-2xl w-80 text-center mt-6 font-medium text-gray-900"><%= @unavailable_date %> </h2>
               <div class="grid grid-cols-2 w-80 relative items-start"> 
                 <%= form_with model: @user, class: "w-32", local: true, url: client_calendar_index_path() do |f| %>
@@ -26,7 +26,7 @@
                   <div class="pt-6">
                     <button 
                       type="submit" 
-                      class="w-32 rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Confirm
+                      class="w-32 rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Bestätigen
                     </button>
                   </div>
                 <% end %>
@@ -35,7 +35,7 @@
                   <div class="pt-6">
                     <button 
                       type="submit" 
-                      class="w-32 rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Cancel
+                      class="w-32 rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Stornieren
                     </button>
                   </div>
                 <% end %>
@@ -47,20 +47,20 @@
             <section aria-labelledby="billing-history-heading">
               <div class="bg-white pt-6 mt-4 sm:overflow-hidden sm:rounded-md">
                 <div class="px-4 sm:px-6">
-                  <h2 id="billing-history-heading" class="text-lg font-medium leading-6 text-gray-900"> Upcoming events </h2>
+                  <h2 id="billing-history-heading" class="text-lg font-medium leading-6 text-gray-900"> Kommende Veranstaltungen </h2>
                 </div>
                 <div class="mt-4 flex flex-col">
                   <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
-                    <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                    <div class="inline-block min-w-full py-2 text-left sm:px-6 lg:px-8">
                       <div class="overflow-hidden border-t border-gray-200">
                         <table class="min-w-full divide-y divide-gray-200">
                           <thead class="bg-white">
                             <tr>
-                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Delivery date</th>
-                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Delivery time</th>
-                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Experience</th>
-                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Customer</th>
-                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Amount</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Liefertermin</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Lieferzeit</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Erlebnis</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Kunden</th>
+                              <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Betragen</th>
                               <th scope="col" class="px-6 py-3 text-left text-sm font-semibold text-gray-900"></th>
                               <!--
                                 `relative` is added here due to a weird bug in Safari that causes `sr-only` headings to introduce overflow on the body on mobile.
@@ -82,7 +82,7 @@
                                   <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500"><%= "#{f.user.full_name} - #{f.delivery_address_1}, #{f.delivery_zip_code}, #{f.delivery_city}" %></td>
                                   <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500"><%= humanized_money_with_symbol(f.payment.total) %></td>
                                   <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
-                                    <%= link_to "View Experience", experience_path(f.experience), class: "text-orange-600 hover:text-orange-900", target: :_blank %>
+                                    <%= link_to "Dienste anzeigen", experience_path(f.experience), class: "text-orange-600 hover:text-orange-900", target: :_blank %>
                                   </td>
                                 </tr>
                               <% end %>                     

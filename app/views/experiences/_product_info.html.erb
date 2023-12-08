@@ -1,7 +1,7 @@
 <!-- Product info -->
 <div class="mx-auto max-w-2xl px-4 pt-10 pb-16 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pt-16 lg:pb-24">
   <div class="lg:col-span-2 lg:grid  lg:grid-cols-6">
-    <h1 class="text-2xl lg:col-span-5 font-bold tracking-tight text-gray-900 sm:text-2xl"><%= @experience.categories.first.category_1 %> service served by <%= @experience.user.profile.full_name %></h1>
+    <h1 class="text-2xl lg:col-span-5 font-bold tracking-tight text-gray-900 sm:text-2xl"><%= @experience.categories.first.category_1 %> service serviert von <%= @experience.user.profile.full_name %></h1>
     <%= link_to '#provider' do %>
       <%= image_tag @experience.user.profile.picture.present? ? @experience.user.profile.picture : default_profile_picture , class: "h-14 w-14 rounded-full", alt:  @experience.user.full_name %>
     <% end %>
@@ -23,11 +23,11 @@
     
     <ul role="list" class="divide-y divide-gray-200">
       <li class=" py-6 px-4 sm:px-6">
-        <h2 class="text-2xl font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.price) %> per service unit</h2>
+        <h2 class="text-2xl font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.price) %> pro Dienst</h2>
         
         <div class="isolate -space-y-px rounded-md shadow-sm mt-6">
           <div class="relative rounded-md rounded-b-none border border-gray-300 px-3 py-2 focus-within:z-10 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
-            <label for="name" class="block text-xs font-medium text-gray-900 uppercase">Delivery date</label>
+            <label for="name" class="block text-xs font-medium text-gray-900 uppercase">Lieferdatum</label>
             <input 
               type="text" 
               name="name" 
@@ -38,7 +38,7 @@
             >
           </div>
           <div class="relative rounded-md rounded-t-none border border-gray-300 px-3 py-2 focus-within:z-10 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
-            <label for="job-title" class="block text-xs font-medium text-gray-900 uppercase">Delivery time</label>
+            <label for="job-title" class="block text-xs font-medium text-gray-900 uppercase">Lieferzeit</label>
             <input 
               type="text" 
               name="job-title" 
@@ -52,11 +52,11 @@
 
         <dl class="space-y-6 mt-6">
           <div class="flex items-center justify-between">
-            <dt class="text-sm">Item price</dt>
+            <dt class="text-sm">Artikelpreis</dt>
             <dd class="text-sm font-medium text-gray-900" , data-reservation-component-target="price"><%= humanized_money_with_symbol(@experience.price) %> </dd>
           </div>
           <div class="flex items-center justify-between <%= 'hidden' if (@experience.categories.first.category_1 != "Food")&&(@experience.categories.first.category_1 != "Drinks")&&(@experience.categories.first.category_2 != "Food")&&(@experience.categories.first.category_2 != "Drinks")&&(@experience.categories.first.category_3 != "Food")&&(@experience.categories.first.category_3 != "Drinks") %>">
-            <dt class="text-sm">Quantity</dt>
+            <dt class="text-sm">Anzahl</dt>
             <select id="quantity" 
               data-action="change->reservation-component#updateSubtotal"
               data-action="change->reservation-component#updateTotal"  
@@ -84,19 +84,19 @@
 
     <dl class="space-y-6 border-t border-gray-200 py-6 px-4 sm:px-6">
       <div class="flex items-center justify-between">
-        <dt class="text-base font-medium">Subtotal :</dt>
+        <dt class="text-base font-medium">Zwischensumme :</dt>
         <dd class="text-base font-medium text-gray-900">€<span data-reservation-component-target="subtotal">0.00</span></dd>
       </div>
       <div class="flex items-center justify-between">
-        <dt class="text-sm">Service fee</dt>
+        <dt class="text-sm">Servicegebühr</dt>
         <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.service_fee) %></dd>
       </div>
       <div class="flex items-center justify-between">
-        <dt class="text-sm">Delivery fee</dt>
+        <dt class="text-sm">Liefergebühr</dt>
         <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.delivery_fee) %></dd>
       </div>
       <div class="flex items-center justify-between border-t border-gray-200 pt-6">
-        <dt class="text-base font-medium">Total :</dt>
+        <dt class="text-base font-medium">Gesamtbetrag :</dt>
         <dd class="text-base font-medium text-gray-900">€<span data-reservation-component-target="total">0.00</span></dd>
       </div>
       <div class="pt-2">
@@ -104,7 +104,7 @@
           data-submit-url="<%= new_experience_reservation_path(@experience) %>" 
           data-action="reservation-component#submitReservationComponent"
           type="submit" 
-          class="w-full rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Confirm order
+          class="w-full rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Bestellung bestätigen
         </button>
       </div>
     </dl>
@@ -119,7 +119,7 @@
         <p class="text-base text-gray-900"><%= truncate @experience.description, length: 500 %></p>
         
         <% if @experience.description.length > 500 %>
-          <%= link_to "Show more >", "", class: "text-lg font-medium underline", data: { action: "experience#readDescription" } %>
+          <%= link_to "Weitere anzeigen >", "", class: "text-lg font-medium underline", data: { action: "experience#readDescription" } %>
         <% end %>
       </div>
     </div>

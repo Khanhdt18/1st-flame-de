@@ -21,9 +21,9 @@
               data-disable-dates="<%= current_user.user_disable_dates %>"
               data-default-delivery-date="<%= Date.today.to_formatted_s(:us_short_date) %>"
             >
-              <h2 class="text-base font-semibold leading-6 text-gray-900">Submit unavailable date</h2>
+              <h2 class="text-base font-semibold leading-6 text-gray-900">Nicht verfügbares Datum einreichen</h2>
               <div class=" bg-white w-80 mt-4 rounded-md border border-gray-300 px-3 py-2 focus-within:z-10 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600" >
-                <label for="name" class="block text-xs font-medium text-gray-900 uppercase">Unavailable date</label>
+                <label for="name" class="block text-xs font-medium text-gray-900 uppercase">Datum nicht verfügbar</label>
                 <input 
                   type="text" 
                   id="calendar" 
@@ -37,7 +37,7 @@
                 <button 
                   data-action="calendar#submitUnavailableDates"
                   type="submit" 
-                  class="w-80 rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Submit
+                  class="w-80 rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Einreichen
                 </button>
               </div>
             </div>
@@ -47,7 +47,7 @@
             <section aria-labelledby="billing-history-heading">
               <div class="bg-white pt-6 sm:overflow-hidden sm:rounded-md">
                 <div class="px-4 sm:px-6">
-                  <h2 id="billing-history-heading" class="text-lg font-medium leading-6 text-gray-900"> Upcoming events </h2>
+                  <h2 id="billing-history-heading" class="text-lg font-medium leading-6 text-gray-900"> Kommende Veranstaltungen </h2>
                 </div>
                 <div class="mt-4 flex flex-col">
                   <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -56,17 +56,17 @@
                         <table class="min-w-full divide-y divide-gray-200">
                           <thead class="bg-white">
                             <tr>
-                              <th scope="col" class="px-2 py-2 text-left text-center text-sm font-semibold text-gray-900">Delivery date</th>
-                              <th scope="col" class="px-2 py-2 text-left text-center text-sm font-semibold text-gray-900">Delivery time</th>
-                              <th scope="col" class="px-2 py-2 text-left text-center text-sm font-semibold text-gray-900">Service</th>
-                              <th scope="col" class="px-2 py-2 text-left text-center text-sm font-semibold text-gray-900">Customer details</th>
-                              <th scope="col" class="px-2 py-2 text-left text-center text-sm font-semibold text-gray-900">Amount</th>
-                              <th scope="col" class="px-2 py-2 text-left text-center text-sm font-semibold text-gray-900"></th>
+                              <th scope="col" class="px-6 py-2 text-left text-sm font-semibold text-gray-900">Liefertermin</th>
+                              <th scope="col" class="px-6 py-2 text-left text-sm font-semibold text-gray-900">Lieferzeit</th>
+                              <th scope="col" class="px-6 py-2 text-left text-sm font-semibold text-gray-900">Service</th>
+                              <th scope="col" class="px-6 py-2 text-left text-sm font-semibold text-gray-900">Kundendetails</th>
+                              <th scope="col" class="px-6 py-2 text-left text-sm font-semibold text-gray-900">Anzahl</th>
+                              <th scope="col" class="px-6 py-2 text-left text-sm font-semibold text-gray-900"></th>
                               <!--
                                 `relative` is added here due to a weird bug in Safari that causes `sr-only` headings to introduce overflow on the body on mobile.
                               -->
                               <th scope="col" class="relative px-2 py-2 text-left text-sm font-medium text-gray-500">
-                                <span class="sr-only">View receipt</span>
+                                <span class="sr-only">Quittung ansehen</span>
                               </th>
                             </tr>
                           </thead>
@@ -82,7 +82,7 @@
                                   <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500"><%= "#{f.user.full_name} - #{f.delivery_address_1}, #{f.delivery_zip_code}, #{f.delivery_city}" %></td>
                                   <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500"><%= humanized_money_with_symbol(f.payment.total) %></td>
                                   <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
-                                    <%= link_to "View Experience", experience_path(f.experience), class: "text-orange-600 hover:text-orange-900", target: :_blank %>
+                                    <%= link_to "Dienst anzeigen", experience_path(f.experience), class: "text-orange-600 hover:text-orange-900", target: :_blank %>
                                   </td>
                                 </tr>
                               <% end %>                     

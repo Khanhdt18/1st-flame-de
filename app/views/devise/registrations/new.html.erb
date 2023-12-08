@@ -1,7 +1,7 @@
 <div class="flex min-h-full items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
   <div class="py-10 px-8 border border-gray-200 rounded-lg sm:px-8 w-full max-w-md space-y-10 shadow-xl">
     <div>
-      <h2 class="text-left -mb-2 text-2xl font-bold text-gray-600">Create your 1st flame account </h2>
+      <h2 class="text-left -mb-2 text-2xl font-bold text-gray-600">Erstellen Sie Ihr 1st flame Konto</h2>
     </div>
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "mt-4 space-y-6" }) do |f| %>
       <div class="-space-y-px rounded-md shadow-sm">
@@ -11,7 +11,7 @@
         </div>
         <div>
           <%= f.label :password, class: "sr-only" %>
-          <%= f.password_field :password, autocomplete: "new-password", placeholder: "Password", class: "relative block w-full appearance-none rounded-none rounded-b-md border border-gray-400 px-4 py-4 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-600 focus:outline-none focus:ring-indigo-600 sm:text-sm" %>
+          <%= f.password_field :password, autocomplete: "new-password", placeholder: "Passwort", class: "relative block w-full appearance-none rounded-none rounded-b-md border border-gray-400 px-4 py-4 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-600 focus:outline-none focus:ring-indigo-600 sm:text-sm" %>
         </div>
       </div>
       <fieldset>
@@ -21,19 +21,19 @@
               <%= f.check_box :terms_of_service, class:"h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-500" %>
             </div>
             <div class="ml-3 text-sm leading-6">
-              <p>I understand and agree with the <%= link_to "Terms and Conditions (AGB)", terms_path, target: "_blank", class: "mt-6 text-md underline font-md leading-8 text-indigo-600" %> and <%= link_to "Privacy Policy", privacy_path,target: "_blank", class: "mt-6 text-md underline font-md leading-8 text-indigo-600" %>. </p>
+              <p>Ich verstehe und stimme den <%= link_to "Bedingungen", terms_path, target: "_blank", class: "mt-6 text-md underline font-md leading-8 text-indigo-600" %> und <%= link_to "Datenschutzrichtlinie", privacy_path,target: "_blank", class: "mt-6 text-md underline font-md leading-8 text-indigo-600" %> zu. </p>
             </div>
           </div>
         </div>
       </fieldset> 
       <div>
-        <%= f.submit "Sign up", class: "group relative flex w-full justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-md font-md text-white focus:outline-none focus:ring-2 focus:ring-offset-2" %>
+        <%= f.submit "Registrieren", class: "group relative flex w-full justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-md font-md text-white focus:outline-none focus:ring-2 focus:ring-offset-2" %>
       </div>
 
     <% end %>
     <p class="mt-2 text-center text-sm text-gray-600">
-      <span> Have an account?  </span>
-      <%= link_to "Log in", new_user_session_path, class: "font-md text-md text-indigo-600 hover:text-orange-600" %>
+      <span> Ein Konto haben?  </span>
+      <%= link_to "Anmelden", new_user_session_path, class: "font-md text-md text-indigo-600 hover:text-orange-600" %>
     </p>
   </div>
 </div>

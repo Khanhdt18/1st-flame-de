@@ -19,7 +19,7 @@
     td,th,div,p,a,h1,h2,h3,h4,h5,h6 {font-family: "Segoe UI", sans-serif; mso-line-height-rule: exactly;}
   </style>
   <![endif]-->
-  <title>Your booking has been confirmed</title>
+  <title>Glückwunsch! Sie haben eine neue Bestellung!</title>
   <style>
     @media (max-width: 600px) {
       .sm-my-4 {
@@ -53,7 +53,7 @@
                 </a>
               </div>
               <h1 class="sm-leading-8" style="margin: 32px 0 24px; font-size: 24px; font-weight: 400; color: #000">
-                Hi <%= @reservation.experience.user.profile.first_name %>, Please confirm (or decline) your new order.
+                Hi <%= @reservation.experience.user.profile.first_name %>, Bitte bestätigen Sie Ihre neue Bestellung.
               </h1>
               <p style="margin: 0; line-height: 24px; color: #111827">
                 <%= @reservation.experience.name %>
@@ -62,9 +62,9 @@
                 <%= @reservation.experience.headline %>
               </p>
               <p style="margin: 0; font-size: 14px; color: #4b5563">
-                Delivery time:<%= @reservation.delivery_date %>, <%= @reservation.delivery_time %>
+                Lieferzeit:<%= @reservation.delivery_date %>, <%= @reservation.delivery_time %>
                 <br>
-                Total: <%= humanized_money_with_symbol(@reservation.payment.total) %> 
+                Gesamt: <%= humanized_money_with_symbol(@reservation.payment.total) %> 
                 <br>
               </p>
               <div role="separator" style="line-height: 24px, margin-top: 24px">&zwj;</div>
@@ -74,7 +74,7 @@
                     <i style="mso-font-width: -100%; letter-spacing: 32px; mso-text-raise: 30px" hidden>&nbsp;</i>
                   <![endif]-->
                   <span style="mso-text-raise: 16px">
-                    To confirm/ decline booking
+                    Zu bestätigen (or ablehnen)
                   </span>
                   <!--[if mso]>
                     <i style="mso-font-width: -100%; letter-spacing: 32px;" hidden>&nbsp;</i>

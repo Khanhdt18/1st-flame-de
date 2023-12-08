@@ -3,42 +3,42 @@
     <div class="grid grid-cols-4 gap-4">
       <div class="col-span-3">
         <%= link_to "", class:"#{'hidden' if (@reservation.status == "confirmed")||(@reservation.status == "declined")}" do %>
-          <p class="mt-2 col-span-3 text-3xl font-bold tracking-tight">Your order has been sent!</p>
-          <p class="mt-1 text-base text-gray-500">The service provider is going to review your order #0001223<%= @reservation.id %> soon.</p>
+          <p class="mt-2 col-span-3 text-3xl font-bold tracking-tight">Ihre Bestellung wurde versendet!</p>
+          <p class="mt-1 text-base text-gray-500">Der Dienstleister wird Ihre Bestellung prüfen #0000124<%= @reservation.id %>.</p>
         <% end %>
         <%= link_to "", class:"#{'hidden' if (@reservation.status == "submitted")||(@reservation.status == "declined")}" do %>
-          <p class="mt-2 col-span-3 text-3xl font-bold tracking-tight">Your order has been confirmed!</p>
-          <p class="mt-1 text-base text-gray-500">The service provider is going to deliver your order #0001223<%= @reservation.id %>.</p>
+          <p class="mt-2 col-span-3 text-3xl font-bold tracking-tight">Ihre Bestellung wurde bestätigt!</p>
+          <p class="mt-1 text-base text-gray-500">Der Dienstleister wird Ihre Bestellung ausliefern #000124<%= @reservation.id %>.</p>
         <% end %>  
         <%= link_to "", class:"#{'hidden' if (@reservation.status == "submitted")||(@reservation.status == "confirmed")}" do %>
-          <p class="mt-2 col-span-3 text-3xl font-bold tracking-tight">Your order has been declined!</p>
-          <p class="mt-1 text-base text-gray-500">The service provider has declined your order #0001223<%= @reservation.id %>.</p>
+          <p class="mt-2 col-span-3 text-3xl font-bold tracking-tight">Ihre Bestellung wurde abgelehnt!</p>
+          <p class="mt-1 text-base text-gray-500">Der Dienstleister hat Ihre Bestellung abgelehnt #000124<%= @reservation.id %>.</p>
         <% end %>  
 
       </div>
       <%= link_to root_path do %>
-        <button type="button" class="mt-6 items-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Continue shopping</button>
+        <button type="button" class="mt-6 items-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Einkaufen fortfahren</button>
       <% end %>
     </div>
     <div class="max-w-xl">
       <dl class="mt-12 text-sm font-medium">
         <dt class="text-gray-900">Status</dt>
         <%= link_to "", class:"#{'hidden' if (@reservation.status == "confirmed")||(@reservation.status == "declined")}" do %>
-          <dd class="mt-2 text-indigo-600">Waiting for confirmation</dd>
+          <dd class="mt-2 text-indigo-600">Auf Bestätigung warten</dd>
         <% end %>   
         <%= link_to "", class:"#{'hidden' if (@reservation.status == "submitted")||(@reservation.status == "declined")}" do %>
-          <dd class="mt-2 text-indigo-600">Confirmed</dd>
+          <dd class="mt-2 text-indigo-600">Bestätigt</dd>
         <% end %> 
         <%= link_to "", class:"#{'hidden' if (@reservation.status == "submitted")||(@reservation.status == "confirmed")}" do %>
-          <dd class="mt-2 text-indigo-600">Declined</dd>
+          <dd class="mt-2 text-indigo-600">Abgelehnt</dd>
         <% end %>   
       </dl>
     </div>
 
     <section aria-labelledby="order-heading" class="mt-10 border-t border-gray-200">
-      <h2 id="order-heading" class="sr-only">Your order</h2>
+      <h2 id="order-heading" class="sr-only">Deine Bestellung</h2>
 
-      <h3 class="sr-only">Items</h3>
+      <h3 class="sr-only">Artikel</h3>
 
       <div class="flex space-x-6 border-b border-gray-200 py-10">
         <%= link_to experience_path(@reservation.experience) do %>
@@ -58,11 +58,11 @@
           <div class="mt-6 flex flex-1 items-end">
             <dl class="flex space-x-4 divide-x divide-gray-200 text-sm sm:space-x-6">
               <div class="flex">
-                <dt class="font-medium text-gray-900">Quantity</dt>
+                <dt class="font-medium text-gray-900">Anzahl</dt>
                 <dd class="ml-2 text-gray-700"><%= @payment.quantity %></dd>
               </div>
               <div class="flex pl-4 sm:pl-6">
-                <dt class="font-medium text-gray-900">Price</dt>
+                <dt class="font-medium text-gray-900">Preis</dt>
                 <dd class="ml-2 text-gray-700"><%= humanized_money_with_symbol(@reservation.experience.price) %></dd>
               </div>
             </dl>
@@ -71,12 +71,12 @@
       </div>
 
       <div class="sm:ml-40 sm:pl-6">
-        <h3 class="sr-only">Your information</h3>
+        <h3 class="sr-only">Ihre Informationen</h3>
 
-        <h4 class="sr-only">Addresses</h4>
+        <h4 class="sr-only">Adressen</h4>
         <dl class="grid grid-cols-2 gap-x-6 py-10 text-sm">
           <div>
-            <dt class="font-medium text-gray-900">Billing address</dt>
+            <dt class="font-medium text-gray-900">Rechnungsadresse</dt>
             <dd class="mt-2 text-gray-700">
               <address class="not-italic">
                 <span class="block"><%= current_user.profile.first_name %> <%= current_user.profile.last_name %></span>
@@ -86,7 +86,7 @@
             </dd>
           </div>
           <div>
-            <dt class="font-medium text-gray-900">Shipping address</dt>
+            <dt class="font-medium text-gray-900">Lieferanschrift</dt>
             <dd class="mt-2 text-gray-700">
               <address class="not-italic">
                 <span class="block"><%= @reservation.delivery_first_name %> <%= @reservation.delivery_last_name %></span>
@@ -97,57 +97,57 @@
           </div>
         </dl>
 
-        <h4 class="sr-only">Payment</h4>
+        <h4 class="sr-only">Zahlung</h4>
         <dl class="grid grid-cols-2 gap-x-6 border-t border-gray-200 py-10 text-sm">
           <div>
-            <dt class="font-medium text-gray-900">Payment status</dt>
+            <dt class="font-medium text-gray-900">Zahlungsstatus</dt>
             <%= link_to "", class:"#{'hidden' if (@reservation.status == "confirmed")}" do %>
               <dd class="mt-2 text-gray-700">
-                <p>Not paid</p>
+                <p>Nicht bezahlt</p>
               </dd>
             <% end %>   
             <%= link_to "", class:"#{'hidden' if (@reservation.status == "submitted")||(@reservation.status == "declined")}" do %>
               <dd class="mt-2 text-gray-700">
-                <p>Paid</p>
+                <p>Bezahlt</p>
               </dd>
             <% end %>    
           </div>
           <div>
-            <dt class="font-medium text-gray-900">Shipping details</dt>
+            <dt class="font-medium text-gray-900">Versanddetails</dt>
             <dd class="mt-2 text-gray-700">
-              <p>Delivery by the provider</p>
+              <p>Lieferung durch den Dienstleister</p>
             </dd>
             <dd class="mt-2 text-gray-700">
-              <span class="block">Estimated delivery time:</span>
+              <span class="block">Voraussichtliche Lieferzeit:</span>
               <span class="block"><%= @reservation.delivery_date %>, <%= @reservation.delivery_time %></span>
             </dd>
           </div>
         </dl>
 
-        <h3 class="sr-only">Summary</h3>
+        <h3 class="sr-only">Zusammenfassung</h3>
 
         <dl class="space-y-6 border-t border-gray-200 pt-10 text-sm">
           <div class="flex justify-between">
-            <dt class="font-medium text-base text-gray-900">Subtotal:</dt>
+            <dt class="font-medium text-base text-gray-900">Zwischensumme:</dt>
             <dd class="font-medium text-base text-gray-900"><%= humanized_money_with_symbol(@payment.subtotal) %></dd>
           </div>
           <div class="flex justify-between">
-            <dt class="font-medium text-gray-700">Service fee</dt>
+            <dt class="font-medium text-gray-700">Servicegebühr</dt>
             <dd class="text-gray-700"><%= humanized_money_with_symbol(@payment.service_fee) %></dd>
           </div>
           <div class="flex justify-between">
-            <dt class="font-medium text-gray-700">Delivery fee</dt>
+            <dt class="font-medium text-gray-700">Liefergebühr</dt>
             <dd class="text-gray-700"><%= humanized_money_with_symbol(@payment.delivery_fee) %></dd>
           </div>
           <div class="flex justify-between">
-            <dt class="font-medium text-base text-gray-900">Total:</dt>
+            <dt class="font-medium text-base text-gray-900">Gesamt:</dt>
             <dd class="font-medium text-base text-gray-900"><%= humanized_money_with_symbol(@payment.total) %></dd>
           </div>
           <%= link_to "", class:"flex justify-between #{'hidden' if (@reservation.status == "confirmed")||(@reservation.status == "declined")}" do %>
-            <span class="text-sm text-indigo-600 font-md text-gray-900"> (*) You won't be charged until your order is confirmed by the service provider.</span>
+            <span class="text-sm text-indigo-600 font-md text-gray-900"> (*) Ihnen werden keine Kosten berechnet, bis Ihre Bestellung vom Dienstleister bestätigt wurde.</span>
           <% end %>
           <%= link_to "", class:"flex justify-between #{'hidden' if (@reservation.status == "confirmed")||(@reservation.status == "submitted")}" do %>
-            <span class="text-sm text-indigo-600 font-md text-gray-900"> (*) You won't be charged because the order has been declined.</span>
+            <span class="text-sm text-indigo-600 font-md text-gray-900"> (*) Ihnen werden keine Kosten berechnet, da die Bestellung abgelehnt wurde.</span>
           <% end %>
         </dl>
       </div>

@@ -14,7 +14,7 @@
       <div>
         <div class="mt-10 lg:mt-0">
           <div class="">
-            <h2 class="text-lg font-medium text-gray-900">Delivery details</h2>
+            <h2 class="text-lg font-medium text-gray-900">Lieferdetails</h2>
               <div class="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4">
                 <div class="sm:col-span-2">
                   <div class="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4 delivery-button">
@@ -25,7 +25,7 @@
                     <a href="#" class="relative flex cursor-pointer rounded-lg border p-4 shadow-sm focus:outline-none active">
                       <span class="flex flex-1">
                         <span class="flex flex-col">
-                          <span id="delivery-method-0-label" class="block text-md font-medium text-gray-900">Your current address</span>
+                          <span id="delivery-method-0-label" class="block text-md font-medium text-gray-900">Ihre aktuelle Adresse</span>
                         </span>
                       </span>
                       <!--
@@ -48,7 +48,7 @@
                     <%= link_to profile_path(current_user.profile), class:"relative flex cursor-pointer rounded-lg border p-4 shadow-sm focus:outline-none inactive" do %>
                       <span class="flex flex-1">
                         <span class="flex flex-col">
-                          <span id="delivery-method-1-label" class="block text-md font-medium text-gray-900">Update delivery address </span>
+                          <span id="delivery-method-1-label" class="block text-md font-medium text-gray-900">Lieferadresse aktualisieren</span>
                         </span>
                       </span>
                         <!--
@@ -78,10 +78,10 @@
           <!-- Payment -->
           <div class="mt-20">
             <div data-controller="stripe-elements">
-              <span class="text-lg font-medium text-gray-900">Payment </span>
+              <span class="text-lg font-medium text-gray-900">Zahlung </span>
               
               <fieldset class="mt-0 hidden">
-                <legend class="sr-only">Payment type</legend>
+                <legend class="sr-only">Zahlungsart</legend>
               </fieldset>
               
               <%= 
@@ -111,7 +111,7 @@
             </div>
   
             <fieldset class="mt-4">
-              <span class="text-sm font-md text-orange-700"> (*) You won't be charged until your order is comfirmed by the service provider.</span> 
+              <span class="text-sm font-md text-orange-700"> (*) Ihnen werden keine Kosten berechnet, bis Ihre Bestellung vom Dienstleister bestätigt wurde.</span> 
             </fieldset>
             <fieldset class="mt-4 hidden">
               <h2 class="mt-3 text-md text-center font-medium text-gray-900"> Or </h2>
@@ -143,9 +143,9 @@
       
       <!-- Order summary -->
       <div class="mt-10 lg:mt-0">
-        <h2 class="text-lg font-medium text-gray-900">Order summary</h2>
+        <h2 class="text-lg font-medium text-gray-900">Bestellübersicht</h2>
         <div class="mt-4 rounded-lg border border-gray-200 bg-white shadow-sm">
-          <h3 class="sr-only">Items in your cart</h3>
+          <h3 class="sr-only">Produkte in Ihrem Einkaufswagen</h3>
           <ul role="list" class="divide-y divide-gray-200">
             <li class="flex py-6 px-4 sm:px-6">
               <div class="flex-shrink-0">
@@ -158,7 +158,7 @@
                     <h4 class="text-sm">
                       <a class="font-medium text-gray-700 hover:text-gray-800"><%= @experience.name %></a>
                     </h4>
-                    <p class="mt-1 text-sm text-gray-500">Brazilian grill in your garden</p>
+                    <p class="mt-1 text-sm text-gray-500"><%= @experience.headline %></p>
                     <p class="mt-1 text-sm text-gray-500", data-reservation-component-transfer-target="delivery_date"><%= @delivery_date %></p>
                     <p class="mt-1 text-sm text-gray-500", data-reservation-component-transfer-target="delivery_time"><%= @delivery_time %></p>
                   </div>
@@ -173,7 +173,7 @@
 
                 <div class="flex flex-1 items-end justify-between pt-2">
                   <p class="mt-1 text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.price) %> </p>
-                  <p class="mt-1 text-sm text-gray-500", data-reservation-component-transfer-target="quantity"> Quantity: <%= @quantity %></p>
+                  <p class="mt-1 text-sm text-gray-500", data-reservation-component-transfer-target="quantity"> Anzahl: <%= @quantity %></p>
                 </div>
               </div>
             </li>
@@ -182,19 +182,19 @@
           </ul>
           <dl class="space-y-6 border-t border-gray-200 py-6 px-4 sm:px-6">
             <div class="flex items-center justify-between">
-              <dt class="text-base font-medium">Subtotal :</dt>
+              <dt class="text-base font-medium">Zwischensumme :</dt>
               <dd class="text-base font-medium text-gray-900", data-reservation-component-transfer-target="subtotal"><%= humanized_money_with_symbol(@subtotal) %></dd>
             </div>
             <div class="flex items-center justify-between">
-              <dt class="text-sm">Serice fee</dt>
+              <dt class="text-sm">Servicegebühr</dt>
               <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol @experience.service_fee %></dd>
             </div>
             <div class="flex items-center justify-between">
-              <dt class="text-sm">Delivery fee</dt>
+              <dt class="text-sm">Liefergebühr</dt>
               <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol @experience.delivery_fee %></dd>
             </div>
             <div class="flex items-center justify-between border-t border-gray-200 pt-6">
-              <dt class="text-base font-medium">Total :</dt>
+              <dt class="text-base font-medium">Gesamt :</dt>
               <dd class="text-base font-medium text-gray-900"><%= humanized_money_with_symbol(@total) %></span></dd>
             </div>
           </dl>

@@ -67,7 +67,7 @@ export default class extends Controller {
   submitReservationComponent(e) {
     if (isEmpty(this.delivery_dateTarget.value) || isEmpty(this.delivery_timeTarget.value)) {
       Swal.fire({
-        text: 'Please fill in delivery date and delivery time', 
+        text: 'Bitte geben Sie Lieferdatum und Lieferzeit ein', 
         icon: 'error'
       });
       

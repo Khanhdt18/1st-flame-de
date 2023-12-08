@@ -10,7 +10,7 @@
             <% else %>
               <h3 class="truncate mt-0 text-sm text-gray-900"><%= User.find(@conversation.service_user).full_name %></h3>
             <% end %>
-            <p class="truncate mt-0 text-sm text-gray-400">Response time: 6 hours </p>
+            <p class="truncate mt-0 text-sm text-gray-400">Ansprechzeit: 6 hours </p>
           </div>
         </div>
         <% @conversation.messages.each do |f| %>
@@ -57,7 +57,7 @@
           
           <ul role="list" class="divide-y divide-gray-200">
             <li class=" py-6 px-4 sm:px-6">
-              <h3 class="text-2xl -mt-1 font-medium text-gray-900">Details</h3>
+              <h3 class="text-2xl -mt-1 font-medium text-gray-900">Einzelheiten</h3>
               <div class="mt-3 lg:grid lg:grid-cols-3 lg:gap-x-5">
                 <div class="lg:col-span-2">
                   <h3 class="text-lg text-gray-900"><%= humanized_money_with_symbol(@experience.price) %> per service unit</h3>
@@ -69,7 +69,7 @@
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 inline-block relative" style="bottom: 2px">
                         <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" />
                       </svg>
-                      <%= @experience.average_rating.round(2) %> · <%= @experience.reviews_count %> reviews
+                      <%= @experience.average_rating.round(2) %> · <%= @experience.reviews_count %> Bewertung(en)
                     </span> 
                   </div>
                 </div>
@@ -79,7 +79,7 @@
               </div>  
               <div class="isolate -space-y-px rounded-md shadow-sm mt-6">
                 <div class="relative rounded-md rounded-b-none border border-gray-300 px-3 py-2 focus-within:z-10 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
-                  <label for="name" class="block text-xs font-medium text-gray-900 uppercase">Delivery date</label>
+                  <label for="name" class="block text-xs font-medium text-gray-900 uppercase">Liefertermin</label>
                   <input 
                     type="text" 
                     name="name" 
@@ -90,7 +90,7 @@
                   >
                 </div>
                 <div class="relative rounded-md rounded-t-none border border-gray-300 px-3 py-2 focus-within:z-10 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
-                  <label for="job-title" class="block text-xs font-medium text-gray-900 uppercase">Delivery time</label>
+                  <label for="job-title" class="block text-xs font-medium text-gray-900 uppercase">Lieferzeit</label>
                   <input 
                     type="text" 
                     name="job-title" 
@@ -104,11 +104,11 @@
       
               <dl class="space-y-6 mt-6">
                 <div class="flex items-center justify-between">
-                  <dt class="text-sm">Item price</dt>
+                  <dt class="text-sm">Artikelpreis</dt>
                   <dd class="text-sm font-medium text-gray-900" , data-reservation-component-target="price"><%= humanized_money_with_symbol(@experience.price) %> </dd>
                 </div>
                 <div class="flex items-center justify-between <%= 'hidden' if (@experience.categories.first.category_1 != "Food")&&(@experience.categories.first.category_1 != "Drinks")&&(@experience.categories.first.category_2 != "Food")&&(@experience.categories.first.category_2 != "Drinks")&&(@experience.categories.first.category_3 != "Food")&&(@experience.categories.first.category_3 != "Drinks") %>">
-                  <dt class="text-sm">Quantity</dt>
+                  <dt class="text-sm">Anzahl</dt>
                   <select id="quantity" 
                     data-action="change->reservation-component#updateSubtotal"
                     data-action="change->reservation-component#updateTotal"  
@@ -134,19 +134,19 @@
       
           <dl class="space-y-6 border-t border-gray-200 py-6 px-4 sm:px-6">
             <div class="flex items-center justify-between">
-              <dt class="text-base font-medium">Subtotal :</dt>
+              <dt class="text-base font-medium">Zwischensumme :</dt>
               <dd class="text-base font-medium text-gray-900">€<span data-reservation-component-target="subtotal">0.00</span></dd>
             </div>
             <div class="flex items-center justify-between">
-              <dt class="text-sm">Service fee</dt>
+              <dt class="text-sm">Servicegebühr</dt>
               <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.service_fee) %></dd>
             </div>
             <div class="flex items-center justify-between">
-              <dt class="text-sm">Delivery fee</dt>
+              <dt class="text-sm">Liefergebühr</dt>
               <dd class="text-sm font-medium text-gray-900"><%= humanized_money_with_symbol(@experience.delivery_fee) %></dd>
             </div>
             <div class="flex items-center justify-between border-t border-gray-200 pt-6">
-              <dt class="text-base font-medium">Total :</dt>
+              <dt class="text-base font-medium">Gesamt :</dt>
               <dd class="text-base font-medium text-gray-900">€<span data-reservation-component-target="total">0.00</span></dd>
             </div>
             <div class="pt-2">
@@ -154,7 +154,7 @@
                 data-submit-url="<%= new_experience_reservation_path(@experience) %>" 
                 data-action="reservation-component#submitReservationComponent"
                 type="submit" 
-                class="w-full rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Confirm order
+                class="w-full rounded-md border border-transparent bg-indigo-600 py-3 px-4 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">Bestellung bestätigen
               </button>
             </div>
           </dl>

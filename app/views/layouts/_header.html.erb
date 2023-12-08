@@ -10,7 +10,7 @@
       </div>
       <div class="relative z-0 flex-1 flex items-center justify-center px-2 sm:absolute sm:inset-0">
         <div class="w-full sm:max-w-xs">
-          <label for="search" class="sr-only">Search</label>
+          <label for="Search" class="sr-only">Search</label>
           <div class="relative">
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
               <!-- Heroicon name: mini/magnifying-glass -->
@@ -22,7 +22,7 @@
               id="search" 
               name="search" 
               class="block w-full rounded-md border border-transparent bg-gray-100 py-2 pl-10 pr-3 text-sm placeholder-gray-400 focus:border-white focus:bg-white focus:text-gray-900 focus:placeholder-gray-500 focus:outline-none focus:ring-white sm:text-sm" 
-              placeholder="Search" 
+              placeholder="Suchen" 
               type="search"
               data-header-target="search"
               data-target-id="search-form"
@@ -32,17 +32,20 @@
       </div>
 
       <div class="hidden lg:relative lg:z-60 lg:ml-4 lg:ml-4 lg:flex lg:items-center">
-        <button type="button" class="rounded-full font-medium text-sm hover:bg-gray-100 p-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray focus:ring-offset-2 focus:ring-offset-gray-800">
+        <button type="button" class="rounded-full ml-4 font-medium text-sm hover:bg-gray-100 p-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray focus:ring-offset-2 focus:ring-offset-gray-800">
           <div role="none">
             <% if user_signed_in? && !current_user.client? %>
-              <%= link_to "Offer your service", clientize_path(user_id: current_user.id), data: { "turbo-method": :put }, class:"#{'hidden' if (current_user.role == "admin")}" %> 
+              <%= link_to "Bieten Ihren Service an", clientize_path(user_id: current_user.id), data: { "turbo-method": :put }, class:"#{'hidden' if (current_user.role == "admin")}" %> 
             <% elsif user_signed_in? && current_user.client? %>
-              <%= link_to "Offer your service", client_dashboard_path, class:"#{'hidden' if (current_user.role == "admin")}" %>
+              <%= link_to "Bieten Ihren Service an", client_dashboard_path, class:"#{'hidden' if (current_user.role == "admin")}" %>
             <% elsif !user_signed_in? %>
-              <%= link_to "Offer your service", new_user_registration_path %>
+              <%= link_to "Bieten Ihren Service an", new_user_registration_path %>
             <% end %>
           </div>
         </button>
+        <a href="https://1st-flame.com">
+          <button type="button" class="rounded ml-4 px-2 py-1 text-sm font-medium text-gray-900 hover:bg-gray-100">EN</button>
+        </a>
 
         <!-- Profile dropdown -->
         <div class="relative ml-4 flex-shrink-0  ">
@@ -85,7 +88,7 @@
             <div class="py-1" role="none">
               <% if user_signed_in? %>
                 <div class="block px-4 py-2 hover:bg-gray-100">
-                  <%= link_to "Notifications", notification_path(current_user), class: " text-sm text-gray-700 " %>
+                  <%= link_to "Benachrichtigungen", notification_path(current_user), class: " text-sm text-gray-700 " %>
                   <%= link_to notification_path(current_user), class: "#{'hidden' if  Notification.where(receiver: current_user.id.to_s).order(created_at: :desc).where(read: false).count == 0 }" do %>
                     <span class="text-white bg-gray-600 text-center items-center rounded-full mt-1 ml-2 w-4 h-4 text-xs absolute z-20"><%= Notification.where(receiver: current_user.id.to_s).order(created_at: :desc).where(read: false).count %></span>  
                   <% end %> 
@@ -93,7 +96,7 @@
               <% end %>
               <% if user_signed_in? %>
                 <div class="block px-4 py-2 hover:bg-gray-100">
-                  <%= link_to "Messages", inbox_path(current_user), class: "text-sm text-gray-700" %>
+                  <%= link_to "Nachrichten", inbox_path(current_user), class: "text-sm text-gray-700" %>
                   <%= link_to inbox_path(current_user), class: "#{'hidden' if  Conversation.where(last_receiver: current_user.id.to_s).where(read: false).count == 0 }" do %>
                     <span class="text-white bg-gray-600 text-center rounded-full w-4 h-4 mt-1 ml-2 text-xs absolute z-20"><%= Conversation.where(last_receiver: current_user.id.to_s).where(read: false).count  %></span>  
                   <% end %> 
@@ -102,33 +105,33 @@
               <div class="py-1 hover:bg-gray-100" role="none">
                 <% if user_signed_in? && current_user.admin? %>
                   <div class="block px-4 py-2 hover:bg-gray-100">
-                    <%= link_to "Approve new services", admin_experiences_path, class: "text-sm text-gray-700" %>
+                    <%= link_to "Genehmigen neue Dienste", admin_experiences_path, class: "text-sm text-gray-700" %>
                     <%= link_to admin_experiences_path, class: "#{'hidden' if  Experience.where(status: "submitted").count == 0 }" do %>
                       <span class="text-white bg-gray-600 text-center rounded-full w-4 h-4 mt-1 ml-2 text-xs absolute z-20"><%= Experience.where(status: "submitted").count %></span>  
                     <% end %> 
                   </div>  
                 <% elsif user_signed_in? && !current_user.client? %>
-                  <%= link_to "Offer your service", clientize_path(user_id: current_user.id), data: { "turbo-method": :put }, class: "block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100", role: "menuitem", tabindex: "-1", id: "user-menu-item-0" %> 
+                  <%= link_to "Bieten Ihren Service an", clientize_path(user_id: current_user.id), data: { "turbo-method": :put }, class: "block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100", role: "menuitem", tabindex: "-1", id: "user-menu-item-0" %> 
                 <% elsif user_signed_in? && current_user.client? %>
                   <div class="block px-4 py-2">
-                    <%= link_to "Manage services", client_payments_path, class: "text-sm text-gray-700 hover:bg-gray-100", role: "menuitem", tabindex: "-1", id: "user-menu-item-0" %>
+                    <%= link_to "Dienste verwalten", client_payments_path, class: "text-sm text-gray-700 hover:bg-gray-100", role: "menuitem", tabindex: "-1", id: "user-menu-item-0" %>
                     <%= link_to inbox_path(current_user), class: "#{'hidden' if  current_user.to_confirm_reservations == 0 }" do %> 
                       <span class="text-white bg-gray-600 text-center rounded-full w-4 h-4 mt-1 ml-2 text-xs absolute z-20"><%= current_user.to_confirm_reservations %></span>  
                     <% end %>  
                   </div>   
                 <% elsif !user_signed_in? %>
-                  <%= link_to "Offer your service", new_user_registration_path, class: "block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100", role: "menuitem", tabindex: "-1", id: "user-menu-item-0" %>
+                  <%= link_to "Bieten Ihren Service an", new_user_registration_path, class: "block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100", role: "menuitem", tabindex: "-1", id: "user-menu-item-0" %>
                 <% end %>
 
               </div>
               <% if user_signed_in? %>
-                <%= link_to "My Profile", profile_path(current_user.profile), class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
-                <%= link_to "Log out", destroy_user_session_path, data: { "turbo-method": :delete}, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                <%= link_to "Mein Profil", profile_path(current_user.profile), class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                <%= link_to "Abmelden", destroy_user_session_path, data: { "turbo-method": :delete}, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
               <% else %>
-                <%= link_to "Sign up", new_user_registration_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
-                <%= link_to "Log in", new_user_session_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %> 
+                <%= link_to "Registrieren", new_user_registration_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+                <%= link_to "Anmelden", new_user_session_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %> 
               <% end %>
-              <%= link_to "Help", help_path, class: "block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100", role: "menuitem", tabindex: "-1", id: "user-menu-item-0" %>
+              <%= link_to "Hilfe", help_path, class: "block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100", role: "menuitem", tabindex: "-1", id: "user-menu-item-0" %>
 
             </div>
           </div>
